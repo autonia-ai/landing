@@ -1,0 +1,2186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Autonia — A La Carte Business Platform with AI at its Core</title>
+  <meta name="description" content="Autonia is an a la carte business platform with AI at its core. Pick the apps you need — Booking, CRM, Invoicing, Ordering — and your AI team handles the rest." />
+  <meta property="og:title" content="Autonia — A La Carte Business Platform with AI at its Core" />
+  <meta property="og:description" content="Pick the apps your business needs. AI handles the rest." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://autonia.ai" />
+  <meta name="theme-color" content="#0891B2" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><circle cx='16' cy='16' r='14' fill='%230891B2'/><text x='16' y='22' text-anchor='middle' fill='white' font-size='18' font-family='sans-serif' font-weight='bold'>a</text></svg>" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            display: ['"Plus Jakarta Sans"', 'sans-serif'],
+            body: ['"DM Sans"', 'sans-serif'],
+          },
+          colors: {
+            brand: { 50: '#ecfeff', 100: '#cffafe', 200: '#a5f3fc', 300: '#67e8f9', 400: '#22d3ee', 500: '#06b6d4', 600: '#0891B2', 700: '#0e7490', 800: '#155e75', 900: '#164e63' },
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    html { scroll-behavior: smooth; }
+    body { font-family: 'DM Sans', sans-serif; overflow-x: hidden; }
+    ::selection { background-color: #0891B2; color: #fff; }
+
+    /* Scroll-triggered animation */
+    [data-animate] {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1),
+                  transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    [data-animate].in {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    [data-animate-delay="1"] { transition-delay: 0.1s; }
+    [data-animate-delay="2"] { transition-delay: 0.2s; }
+    [data-animate-delay="3"] { transition-delay: 0.3s; }
+    [data-animate-delay="4"] { transition-delay: 0.4s; }
+    [data-animate-delay="5"] { transition-delay: 0.5s; }
+    [data-animate-delay="6"] { transition-delay: 0.6s; }
+
+    /* Product UI miniature styling */
+    .product-frame {
+      background: #fff;
+      border-radius: 16px;
+      box-shadow:
+        0 1px 3px rgba(0,0,0,0.04),
+        0 8px 32px rgba(8,145,178,0.08),
+        0 24px 80px rgba(8,145,178,0.06);
+      border: 1px solid #e2e8f0;
+      overflow: hidden;
+      transform: perspective(1200px) rotateY(-2deg) rotateX(1deg);
+      transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .product-frame:hover {
+      transform: perspective(1200px) rotateY(0deg) rotateX(0deg);
+    }
+    .product-frame-flat {
+      background: #fff;
+      border-radius: 16px;
+      box-shadow:
+        0 1px 3px rgba(0,0,0,0.04),
+        0 8px 32px rgba(8,145,178,0.08),
+        0 24px 80px rgba(8,145,178,0.06);
+      border: 1px solid #e2e8f0;
+      overflow: hidden;
+    }
+
+    /* Mini sidebar */
+    .mini-sidebar {
+      background: linear-gradient(180deg, #0f172a 0%, #1e293b 100%);
+    }
+
+    /* Stat card shimmer */
+    @keyframes shimmer {
+      0% { background-position: -200% 0; }
+      100% { background-position: 200% 0; }
+    }
+    .stat-glow {
+      position: relative;
+    }
+    .stat-glow::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      background: linear-gradient(90deg, transparent 0%, rgba(8,145,178,0.04) 50%, transparent 100%);
+      background-size: 200% 100%;
+      animation: shimmer 4s ease-in-out infinite;
+    }
+
+    /* Pulse dot */
+    @keyframes pulse-dot {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.4; }
+    }
+    .pulse-dot { animation: pulse-dot 2s ease-in-out infinite; }
+
+    /* Feature card hover */
+    .feature-card {
+      transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .feature-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 12px 40px -8px rgba(8,145,178,0.12);
+    }
+
+    /* CTA pulse */
+    @keyframes cta-pulse {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(8, 145, 178, 0.25); }
+      50% { box-shadow: 0 0 0 8px rgba(8, 145, 178, 0); }
+    }
+    .cta-pulse { animation: cta-pulse 3s ease-in-out infinite; }
+
+    /* Toggle switch */
+    .toggle-track {
+      width: 28px; height: 16px; border-radius: 8px;
+      position: relative; transition: background-color 0.3s;
+      cursor: default; flex-shrink: 0;
+    }
+    .toggle-track.on { background-color: #0891B2; }
+    .toggle-track.off { background-color: #cbd5e1; }
+    .toggle-knob {
+      width: 12px; height: 12px; border-radius: 50%;
+      background: white; position: absolute; top: 2px;
+      transition: left 0.3s; box-shadow: 0 1px 2px rgba(0,0,0,0.15);
+    }
+    .toggle-track.on .toggle-knob { left: 14px; }
+    .toggle-track.off .toggle-knob { left: 2px; }
+
+    /* Mini checkbox */
+    .mini-check {
+      width: 14px; height: 14px; border-radius: 4px;
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+    }
+    .mini-check.checked { background: #0891B2; }
+    .mini-check.unchecked { background: #e2e8f0; }
+
+    /* Channel hub */
+    .channel-node {
+      transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .channel-node:hover {
+      transform: translateY(-2px);
+    }
+
+    /* Connector line animation */
+    @keyframes flow-down {
+      0% { background-position: 0 0; }
+      100% { background-position: 0 20px; }
+    }
+    .connector-v {
+      width: 2px;
+      background: repeating-linear-gradient(to bottom, #a5f3fc 0px, #0891B2 4px, transparent 4px, transparent 8px);
+      background-size: 2px 20px;
+      animation: flow-down 1s linear infinite;
+    }
+    @keyframes flow-right {
+      0% { background-position: 0 0; }
+      100% { background-position: 20px 0; }
+    }
+    .connector-h {
+      height: 2px;
+      background: repeating-linear-gradient(to right, #a5f3fc 0px, #0891B2 4px, transparent 4px, transparent 8px);
+      background-size: 20px 2px;
+      animation: flow-right 1s linear infinite;
+    }
+
+    /* Typing indicator */
+    @keyframes typing-bounce {
+      0%, 60%, 100% { transform: translateY(0); }
+      30% { transform: translateY(-3px); }
+    }
+    .typing-dot:nth-child(1) { animation: typing-bounce 1.4s infinite 0s; }
+    .typing-dot:nth-child(2) { animation: typing-bounce 1.4s infinite 0.2s; }
+    .typing-dot:nth-child(3) { animation: typing-bounce 1.4s infinite 0.4s; }
+
+    /* Grain overlay */
+    .grain::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      opacity: 0.025;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+      pointer-events: none;
+    }
+
+    /* Section number badge */
+    .section-num {
+      width: 32px; height: 32px; border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-weight: 800; font-size: 14px;
+      color: #0891B2; background: #ecfeff;
+      border: 2px solid #cffafe;
+    }
+
+    /* Business showcase tabs */
+    .biz-tab {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-weight: 700; font-size: 13px;
+      padding: 8px 20px; border-radius: 9999px;
+      border: 1px solid #e2e8f0; background: white;
+      color: #64748b; cursor: pointer;
+      transition: all 0.25s;
+      display: inline-flex; align-items: center; gap: 6px;
+    }
+    .biz-tab:hover { border-color: #0891B2; color: #0891B2; }
+    .biz-tab.active { background: #0891B2; color: white; border-color: #0891B2; }
+    .biz-tab svg { width: 14px; height: 14px; }
+    .biz-panel { display: none; }
+    .biz-panel.active { display: block; }
+    .biz-card-label {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-weight: 800; font-size: 10px; letter-spacing: 0.05em;
+      text-transform: uppercase; color: #94a3b8; margin-bottom: 10px;
+    }
+
+    /* ─── Interactive concept animations ─── */
+    @keyframes pop-in {
+      0% { transform: scale(0.85); opacity: 0; }
+      60% { transform: scale(1.06); }
+      100% { transform: scale(1); opacity: 1; }
+    }
+    @keyframes spin-loader {
+      to { transform: rotate(360deg); }
+    }
+    @keyframes check-scale {
+      0% { transform: scale(0); }
+      60% { transform: scale(1.2); }
+      100% { transform: scale(1); }
+    }
+
+    .install-btn {
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+    .install-btn:hover {
+      background: #0891B2 !important;
+      color: white !important;
+      border-color: #0891B2 !important;
+    }
+    .install-btn.installing {
+      pointer-events: none;
+      background: #fef3c7 !important;
+      color: #92400e !important;
+      border-color: #fde68a !important;
+    }
+    .install-btn.installed {
+      pointer-events: none;
+      background: #ecfdf5 !important;
+      color: #059669 !important;
+      border-color: transparent !important;
+    }
+    .install-spinner {
+      display: inline-block;
+      width: 8px; height: 8px;
+      border: 1.5px solid #92400e;
+      border-top-color: transparent;
+      border-radius: 50%;
+      animation: spin-loader 0.6s linear infinite;
+      vertical-align: middle;
+      margin-right: 2px;
+    }
+    .app-card.just-installed .app-icon-box {
+      background: #ecfeff !important;
+      border-color: #cffafe !important;
+      animation: pop-in 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .app-card.just-installed .app-icon-box svg {
+      color: #0891B2 !important;
+    }
+    .app-card.just-installed .app-name {
+      color: #334155 !important;
+      font-weight: 600 !important;
+    }
+
+    .concept-row-hidden {
+      opacity: 0;
+      max-height: 0;
+      padding-top: 0 !important;
+      padding-bottom: 0 !important;
+      margin-top: 0 !important;
+      overflow: hidden;
+      transition: all 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .concept-row-hidden.revealed {
+      opacity: 1;
+      max-height: 60px;
+      padding-top: 10px !important;
+      padding-bottom: 10px !important;
+      margin-top: 2px !important;
+    }
+
+    .perm-row-enabling {
+      opacity: 1 !important;
+      transition: opacity 0.4s ease;
+    }
+    .perm-row-enabling .mini-check {
+      background: #0891B2 !important;
+      animation: check-scale 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .counter-update {
+      animation: pop-in 0.3s ease;
+    }
+  </style>
+</head>
+
+<body class="font-body text-slate-700 bg-white antialiased">
+
+  <!-- ===== NAVBAR ===== -->
+  <nav class="fixed top-0 inset-x-0 z-50 backdrop-blur-md bg-white/70 border-b border-slate-100/80">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+      <a href="#" class="font-display font-extrabold text-xl tracking-tight text-slate-900 inline-flex items-center gap-2 leading-none">
+        <svg class="shrink-0" width="28" height="28" viewBox="0 0 11 11" fill="none"><circle cx="5.5" cy="0.8" r="1.5" fill="#0891B2" opacity="0.5"/><circle cx="10.2" cy="5.5" r="1.5" fill="#14b8a6" opacity="0.7"/><circle cx="5.5" cy="10.2" r="1.5" fill="#0891B2" opacity="0.5"/><circle cx="0.8" cy="5.5" r="1.5" fill="#0891B2"/><line x1="2" y1="4.2" x2="4.2" y2="2" stroke="#0891B2" stroke-width="0.8" opacity="0.3"/><line x1="6.8" y1="2" x2="9" y2="4.2" stroke="#14b8a6" stroke-width="0.8" opacity="0.3"/><line x1="9" y1="6.8" x2="6.8" y2="9" stroke="#0891B2" stroke-width="0.8" opacity="0.3"/><line x1="4.2" y1="9" x2="2" y2="6.8" stroke="#0891B2" stroke-width="0.8" opacity="0.3"/></svg><span>autonia</span>
+      </a>
+      <div class="flex items-center gap-6">
+        <a href="#how-it-works" class="hidden md:inline text-sm font-medium text-slate-500 hover:text-slate-900 transition-colors">How it works</a>
+        <a href="#features" class="hidden md:inline text-sm font-medium text-slate-500 hover:text-slate-900 transition-colors">Features</a>
+        <a href="#early-access"
+           class="inline-flex items-center gap-2 bg-brand-600 text-white text-sm font-semibold px-5 py-2 rounded-full hover:bg-brand-700 active:scale-[0.98] transition-all cta-pulse">
+          Get Early Access
+        </a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ===== HERO ===== -->
+  <section class="pt-28 pb-16 lg:pt-36 lg:pb-24 relative grain">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 items-center">
+
+        <!-- Left — Copy -->
+        <div data-animate>
+          <span class="inline-flex items-center gap-1.5 text-xs font-semibold text-brand-700 bg-brand-50 border border-brand-100 px-3.5 py-1.5 rounded-full mb-6 tracking-wide">
+            <span class="w-1.5 h-1.5 rounded-full bg-brand-500 pulse-dot"></span>
+            Now in early access
+          </span>
+
+          <h1 class="font-display font-extrabold text-4xl sm:text-5xl lg:text-[3.5rem] text-slate-900 leading-[1.08] tracking-tight mb-6">
+            Your business,<br />running itself.
+          </h1>
+
+          <p class="text-lg text-slate-500 leading-relaxed mb-8 max-w-lg">
+            Pick only the apps you need &mdash; Booking, CRM, Payments, whatever fits. Add AI agents that work alongside your real team: handling bookings, replying to reviews, answering customers on every channel. <span class="font-semibold text-slate-700">A la carte platform. AI teammates. Total control.</span>
+          </p>
+
+          <form id="early-access" class="flex flex-col sm:flex-row max-w-md gap-3 sm:gap-0 waitlist-form">
+            <input
+              type="email"
+              placeholder="you@business.com"
+              class="waitlist-email flex-1 min-w-0 text-sm px-5 py-3 rounded-full sm:rounded-l-full sm:rounded-r-none border border-slate-200 bg-white focus:outline-none focus:ring-2 focus:ring-brand-500/30 focus:border-brand-400 transition"
+              required
+            />
+            <button
+              type="submit"
+              class="waitlist-btn bg-brand-600 hover:bg-brand-700 active:scale-[0.98] text-white text-sm font-semibold px-6 py-3 rounded-full sm:rounded-r-full sm:rounded-l-none whitespace-nowrap transition-all"
+            >
+              Get Early Access
+            </button>
+          </form>
+          <p class="text-xs text-slate-400 mt-3">Launching April 2026 &middot; Free during early access. No credit card.</p>
+        </div>
+
+        <!-- Right — Three scattered floating cards -->
+        <div data-animate data-animate-delay="2" class="flex justify-center lg:justify-end">
+          <div class="relative w-full max-w-[540px] h-[400px]">
+
+            <!-- Card 1: App Store (top-left, tilted left) -->
+            <div class="absolute top-0 left-0 w-[260px] product-frame-flat z-10" style="transform: rotate(-4deg);">
+              <div class="px-3 py-2.5 border-b border-slate-100 flex items-center justify-between">
+                <div class="flex items-center gap-1.5">
+                  <svg class="w-3.5 h-3.5 text-brand-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+                  <p class="text-[8px] font-display font-bold text-slate-700">App Store</p>
+                </div>
+                <span class="text-[7px] text-slate-400 font-medium">Install what you need</span>
+              </div>
+              <div class="p-3">
+                <div class="grid grid-cols-4 gap-2">
+                  <!-- Booking - Installed -->
+                  <div class="flex flex-col items-center gap-1">
+                    <div class="w-10 h-10 rounded-xl bg-brand-50 border border-brand-100 flex items-center justify-center">
+                      <svg class="w-5 h-5 text-brand-600" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+                    </div>
+                    <span class="text-[7px] font-semibold text-slate-600">Booking</span>
+                    <span class="text-[6px] font-bold text-emerald-600 bg-emerald-50 px-1.5 py-0.5 rounded">Installed</span>
+                  </div>
+                  <!-- CRM - Installed -->
+                  <div class="flex flex-col items-center gap-1">
+                    <div class="w-10 h-10 rounded-xl bg-brand-50 border border-brand-100 flex items-center justify-center">
+                      <svg class="w-5 h-5 text-brand-600" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+                    </div>
+                    <span class="text-[7px] font-semibold text-slate-600">CRM</span>
+                    <span class="text-[6px] font-bold text-emerald-600 bg-emerald-50 px-1.5 py-0.5 rounded">Installed</span>
+                  </div>
+                  <!-- Catalog - Installed -->
+                  <div class="flex flex-col items-center gap-1">
+                    <div class="w-10 h-10 rounded-xl bg-brand-50 border border-brand-100 flex items-center justify-center">
+                      <svg class="w-5 h-5 text-brand-600" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><rect x="8" y="2" width="8" height="4" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="M12 11h4M12 16h4M8 11h.01M8 16h.01"/></svg>
+                    </div>
+                    <span class="text-[7px] font-semibold text-slate-600">Catalog</span>
+                    <span class="text-[6px] font-bold text-emerald-600 bg-emerald-50 px-1.5 py-0.5 rounded">Installed</span>
+                  </div>
+                  <!-- Payments - Installed -->
+                  <div class="flex flex-col items-center gap-1">
+                    <div class="w-10 h-10 rounded-xl bg-brand-50 border border-brand-100 flex items-center justify-center">
+                      <svg class="w-5 h-5 text-brand-600" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></svg>
+                    </div>
+                    <span class="text-[7px] font-semibold text-slate-600">Payments</span>
+                    <span class="text-[6px] font-bold text-emerald-600 bg-emerald-50 px-1.5 py-0.5 rounded">Installed</span>
+                  </div>
+                  <!-- Reviews - Installed -->
+                  <div class="flex flex-col items-center gap-1">
+                    <div class="w-10 h-10 rounded-xl bg-brand-50 border border-brand-100 flex items-center justify-center">
+                      <svg class="w-5 h-5 text-brand-600" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                    </div>
+                    <span class="text-[7px] font-semibold text-slate-600">Reviews</span>
+                    <span class="text-[6px] font-bold text-emerald-600 bg-emerald-50 px-1.5 py-0.5 rounded">Installed</span>
+                  </div>
+                  <!-- Campaigns - Install -->
+                  <div class="flex flex-col items-center gap-1">
+                    <div class="w-10 h-10 rounded-xl bg-slate-50 border border-slate-200 flex items-center justify-center">
+                      <svg class="w-5 h-5 text-slate-400" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path d="m3 11 18-5v12L3 13v-2z"/><path d="M11.6 16.8a3 3 0 1 1-5.8-1.6"/></svg>
+                    </div>
+                    <span class="text-[7px] font-medium text-slate-500">Campaigns</span>
+                    <span class="text-[6px] font-bold text-brand-600 bg-brand-50 border border-brand-100 px-1.5 py-0.5 rounded">Install</span>
+                  </div>
+                  <!-- Knowledge - Install -->
+                  <div class="flex flex-col items-center gap-1">
+                    <div class="w-10 h-10 rounded-xl bg-slate-50 border border-slate-200 flex items-center justify-center">
+                      <svg class="w-5 h-5 text-slate-400" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+                    </div>
+                    <span class="text-[7px] font-medium text-slate-500">Knowledge</span>
+                    <span class="text-[6px] font-bold text-brand-600 bg-brand-50 border border-brand-100 px-1.5 py-0.5 rounded">Install</span>
+                  </div>
+                  <!-- Voice - Soon -->
+                  <div class="flex flex-col items-center gap-1">
+                    <div class="w-10 h-10 rounded-xl bg-slate-50 border border-slate-200 flex items-center justify-center">
+                      <svg class="w-5 h-5 text-slate-400" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.12.8.3 1.6.52 2.37"/></svg>
+                    </div>
+                    <span class="text-[7px] font-medium text-slate-500">Voice</span>
+                    <span class="text-[6px] font-medium text-slate-400 bg-slate-100 px-1.5 py-0.5 rounded">Soon</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Card 2: Your Team (top-right, tilted right) -->
+            <div class="absolute top-[30px] right-0 w-[270px] product-frame-flat z-20" style="transform: rotate(3deg);">
+              <div class="p-3.5">
+                <div class="flex items-center justify-between mb-2.5">
+                  <p class="text-[9px] font-display font-bold text-slate-600">Your Team</p>
+                  <span class="text-[8px] text-slate-400">2 AI &middot; 3 humans</span>
+                </div>
+                <div class="space-y-2 mb-2.5 pb-2.5 border-b border-slate-100">
+                  <p class="text-[7px] font-bold text-brand-500 uppercase tracking-widest">AI Agents</p>
+                  <div class="flex items-center gap-2">
+                    <div class="w-6 h-6 rounded-full bg-brand-100 flex items-center justify-center shrink-0">
+                      <svg class="w-3 h-3 text-brand-700" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 8V4H8"/><rect x="6" y="8" width="12" height="12" rx="2"/><path d="M2 14h2M20 14h2M15 13v2M9 13v2"/></svg>
+                    </div>
+                    <div class="flex-1"><p class="text-[9px] font-semibold text-slate-700">Atlas</p><p class="text-[7px] text-brand-600">Team Admin</p></div>
+                    <span class="text-[6px] font-semibold text-emerald-600 bg-emerald-50 px-1.5 py-0.5 rounded-full pulse-dot">Online</span>
+                  </div>
+                  <div class="flex items-center gap-2">
+                    <div class="w-6 h-6 rounded-full bg-brand-100 flex items-center justify-center shrink-0">
+                      <svg class="w-3 h-3 text-brand-700" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 8V4H8"/><rect x="6" y="8" width="12" height="12" rx="2"/><path d="M2 14h2M20 14h2M15 13v2M9 13v2"/></svg>
+                    </div>
+                    <div class="flex-1"><p class="text-[9px] font-semibold text-slate-700">Serenity</p><p class="text-[7px] text-brand-600">WhatsApp + WebChat</p></div>
+                    <span class="text-[6px] font-semibold text-emerald-600 bg-emerald-50 px-1.5 py-0.5 rounded-full pulse-dot">Online</span>
+                  </div>
+                </div>
+                <div class="space-y-2">
+                  <p class="text-[7px] font-bold text-slate-400 uppercase tracking-widest">Human</p>
+                  <div class="flex items-center gap-2">
+                    <div class="w-6 h-6 rounded-full bg-slate-200 flex items-center justify-center shrink-0"><span class="text-[6px] font-bold text-slate-500">MR</span></div>
+                    <div><p class="text-[9px] font-semibold text-slate-600">Maria Reyes</p><p class="text-[7px] text-slate-400">Owner</p></div>
+                  </div>
+                  <div class="flex items-center gap-2">
+                    <div class="w-6 h-6 rounded-full bg-slate-200 flex items-center justify-center shrink-0"><span class="text-[6px] font-bold text-slate-500">AC</span></div>
+                    <div><p class="text-[9px] font-semibold text-slate-600">Anna Chen</p><p class="text-[7px] text-slate-400">Therapist</p></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Card 3: Live Chat (bottom-center, tilted slightly) -->
+            <div class="absolute bottom-0 left-[30px] right-[60px] product-frame-flat z-30" style="transform: rotate(-1.5deg);">
+              <div class="p-3.5">
+                <div class="flex items-center justify-between mb-2.5">
+                  <div class="flex items-center gap-1.5">
+                    <svg class="w-3.5 h-3.5 text-emerald-500" fill="currentColor" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/></svg>
+                    <p class="text-[9px] font-display font-bold text-slate-600">WhatsApp</p>
+                  </div>
+                  <span class="flex items-center gap-1 text-[7px] font-semibold text-emerald-600"><span class="w-1.5 h-1.5 rounded-full bg-emerald-500 pulse-dot"></span> Live</span>
+                </div>
+                <div class="space-y-1.5">
+                  <div class="flex gap-2">
+                    <div class="w-5 h-5 rounded-full bg-slate-200 flex items-center justify-center shrink-0"><span class="text-[5px] font-bold text-slate-500">LK</span></div>
+                    <div class="bg-slate-100 rounded-lg rounded-tl-none px-2.5 py-1.5">
+                      <p class="text-[9px] text-slate-700">Do you have any openings for Saturday?</p>
+                    </div>
+                  </div>
+                  <div class="flex gap-2 justify-end">
+                    <div class="bg-brand-50 border border-brand-100 rounded-lg rounded-tr-none px-2.5 py-1.5">
+                      <div class="flex items-center gap-1 mb-0.5">
+                        <div class="w-3 h-3 rounded bg-brand-600 flex items-center justify-center"><span class="text-[5px] font-bold text-white">AI</span></div>
+                        <span class="text-[7px] font-semibold text-brand-700">Serenity</span>
+                      </div>
+                      <p class="text-[9px] text-slate-700">Yes! 2:30 PM with Anna, 90 min. Shall I book it?</p>
+                    </div>
+                  </div>
+                  <div class="flex items-center gap-1.5 bg-emerald-50 border border-emerald-100 rounded-lg px-2.5 py-1.5">
+                    <svg class="w-3 h-3 text-emerald-600 shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                    <span class="text-[8px] font-semibold text-emerald-700">Booking confirmed &middot; $50 deposit collected</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ======================================================================
+       HOW IT WORKS — 4 illustrated concept blocks
+       ====================================================================== -->
+  <section id="how-it-works" class="py-20 lg:py-28">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+
+      <div data-animate class="text-center max-w-2xl mx-auto mb-20">
+        <p class="text-sm font-semibold uppercase tracking-widest text-brand-600 mb-4">How it works</p>
+        <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-slate-900 mb-5 leading-tight">Four ideas. One platform.</h2>
+        <p class="text-slate-500 text-lg leading-relaxed">
+          Pick your apps. Build your AI team. Control what each one can do. Connect them to every channel your customers use.
+        </p>
+      </div>
+
+
+      <!-- ─── CONCEPT 1: A LA CARTE APPS ─── -->
+      <div id="concept-apps" data-animate class="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-16 items-center mb-28">
+        <!-- Copy -->
+        <div>
+          <div class="flex items-center gap-3 mb-5">
+            <div class="section-num">1</div>
+            <p class="text-sm font-semibold uppercase tracking-widest text-brand-600">Pick your apps</p>
+          </div>
+          <h3 class="font-display font-extrabold text-2xl sm:text-3xl text-slate-900 mb-4 leading-tight">A la carte.<br />Not all-or-nothing.</h3>
+          <p class="text-slate-500 leading-relaxed mb-5">
+            A spa needs Booking + Catalog + Payments. A law firm needs CRM + Invoicing + KB. Install exactly what your business uses — nothing more.
+          </p>
+          <p class="text-slate-500 leading-relaxed">
+            Every app shares the same contacts, same data, same AI. Install one or ten — <span class="font-semibold text-slate-700">they all work together automatically</span>.
+          </p>
+        </div>
+
+        <!-- Illustration: App Store grid -->
+        <div data-animate data-animate-delay="2" class="flex justify-center lg:justify-end">
+          <div class="product-frame-flat w-full max-w-[440px]">
+            <div class="px-4 py-3 border-b border-slate-100 flex items-center justify-between">
+              <div class="flex items-center gap-2">
+                <svg class="w-4 h-4 text-brand-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+                <p class="text-[11px] font-display font-bold text-slate-700">App Store</p>
+              </div>
+              <span class="text-[9px] text-slate-400 font-medium">Install what you need</span>
+            </div>
+            <div class="p-4">
+              <div class="grid grid-cols-4 gap-4">
+                <!-- Apps that animate: Install → Installed -->
+                <div class="app-card flex flex-col items-center gap-1.5" data-animate-install>
+                  <div class="app-icon-box w-14 h-14 rounded-2xl bg-brand-50 border border-brand-100 flex items-center justify-center shadow-sm">
+                    <svg class="w-7 h-7 text-brand-600" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+                  </div>
+                  <span class="app-name text-[9px] font-semibold text-slate-700">Booking</span>
+                  <span class="app-badge text-[7px] font-bold text-emerald-600 bg-emerald-50 px-1.5 py-0.5 rounded">Installed</span>
+                </div>
+                <div class="app-card flex flex-col items-center gap-1.5" data-animate-install>
+                  <div class="app-icon-box w-14 h-14 rounded-2xl bg-brand-50 border border-brand-100 flex items-center justify-center shadow-sm">
+                    <svg class="w-7 h-7 text-brand-600" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+                  </div>
+                  <span class="app-name text-[9px] font-semibold text-slate-700">CRM</span>
+                  <span class="app-badge text-[7px] font-bold text-emerald-600 bg-emerald-50 px-1.5 py-0.5 rounded">Installed</span>
+                </div>
+                <div class="app-card flex flex-col items-center gap-1.5" data-animate-install>
+                  <div class="app-icon-box w-14 h-14 rounded-2xl bg-brand-50 border border-brand-100 flex items-center justify-center shadow-sm">
+                    <svg class="w-7 h-7 text-brand-600" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><rect x="8" y="2" width="8" height="4" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="M12 11h4M12 16h4M8 11h.01M8 16h.01"/></svg>
+                  </div>
+                  <span class="app-name text-[9px] font-semibold text-slate-700">Catalog</span>
+                  <span class="app-badge text-[7px] font-bold text-emerald-600 bg-emerald-50 px-1.5 py-0.5 rounded">Installed</span>
+                </div>
+                <div class="app-card flex flex-col items-center gap-1.5" data-animate-install>
+                  <div class="app-icon-box w-14 h-14 rounded-2xl bg-brand-50 border border-brand-100 flex items-center justify-center shadow-sm">
+                    <svg class="w-7 h-7 text-brand-600" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></svg>
+                  </div>
+                  <span class="app-name text-[9px] font-semibold text-slate-700">Payments</span>
+                  <span class="app-badge text-[7px] font-bold text-emerald-600 bg-emerald-50 px-1.5 py-0.5 rounded">Installed</span>
+                </div>
+                <div class="app-card flex flex-col items-center gap-1.5" data-animate-install>
+                  <div class="app-icon-box w-14 h-14 rounded-2xl bg-brand-50 border border-brand-100 flex items-center justify-center shadow-sm">
+                    <svg class="w-7 h-7 text-brand-600" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                  </div>
+                  <span class="app-name text-[9px] font-semibold text-slate-700">Reviews</span>
+                  <span class="app-badge text-[7px] font-bold text-emerald-600 bg-emerald-50 px-1.5 py-0.5 rounded">Installed</span>
+                </div>
+                <!-- Static uninstalled apps -->
+                <div class="flex flex-col items-center gap-1.5">
+                  <div class="w-14 h-14 rounded-2xl bg-slate-50 border border-slate-200 flex items-center justify-center">
+                    <svg class="w-7 h-7 text-slate-400" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path d="m3 11 18-5v12L3 13v-2z"/><path d="M11.6 16.8a3 3 0 1 1-5.8-1.6"/></svg>
+                  </div>
+                  <span class="text-[9px] font-medium text-slate-500">Campaigns</span>
+                  <span class="text-[7px] font-bold text-brand-600 bg-brand-50 border border-brand-100 px-2 py-0.5 rounded cursor-pointer">Install</span>
+                </div>
+                <div class="flex flex-col items-center gap-1.5">
+                  <div class="w-14 h-14 rounded-2xl bg-slate-50 border border-slate-200 flex items-center justify-center">
+                    <svg class="w-7 h-7 text-slate-400" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+                  </div>
+                  <span class="text-[9px] font-medium text-slate-500">Knowledge</span>
+                  <span class="text-[7px] font-bold text-brand-600 bg-brand-50 border border-brand-100 px-2 py-0.5 rounded cursor-pointer">Install</span>
+                </div>
+                <div class="flex flex-col items-center gap-1.5">
+                  <div class="w-14 h-14 rounded-2xl bg-slate-50 border border-slate-200 flex items-center justify-center">
+                    <svg class="w-7 h-7 text-slate-400" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.12.8.3 1.6.52 2.37"/></svg>
+                  </div>
+                  <span class="text-[9px] font-medium text-slate-500">Voice</span>
+                  <span class="text-[7px] font-medium text-slate-400 bg-slate-100 px-2 py-0.5 rounded">Soon</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+
+      <!-- ─── CONCEPT 2: AI AGENTS AS TEAMMATES ─── -->
+      <div id="concept-team" data-animate class="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-16 items-center mb-28">
+        <!-- Illustration: Mini team page mixing humans & AI -->
+        <div data-animate data-animate-delay="1" class="flex justify-center lg:justify-start order-2 lg:order-1">
+          <div class="product-frame-flat w-full max-w-[460px]">
+            <div class="px-4 py-3 border-b border-slate-100 flex items-center justify-between">
+              <p class="text-[11px] font-display font-bold text-slate-700">Team Members</p>
+              <span class="text-[9px] text-slate-400 font-medium">3 humans &middot; 2 AI agents</span>
+            </div>
+            <div class="p-2">
+              <!-- Header row -->
+              <div class="grid grid-cols-12 gap-2 px-3 py-1.5 text-[8px] font-semibold text-slate-400 uppercase tracking-wider">
+                <div class="col-span-5">Member</div>
+                <div class="col-span-3">Role</div>
+                <div class="col-span-2">Tools</div>
+                <div class="col-span-2">Status</div>
+              </div>
+
+              <!-- Maria — Human Owner -->
+              <div class="grid grid-cols-12 gap-2 px-3 py-2.5 items-center rounded-lg hover:bg-slate-50 transition-colors">
+                <div class="col-span-5 flex items-center gap-2">
+                  <div class="w-7 h-7 rounded-full bg-gradient-to-br from-rose-400 to-pink-300 flex items-center justify-center shrink-0">
+                    <span class="text-[8px] font-bold text-white">MR</span>
+                  </div>
+                  <div>
+                    <p class="text-[10px] font-semibold text-slate-700">Maria Rodriguez</p>
+                    <p class="text-[8px] text-slate-400">maria@serenity.com</p>
+                  </div>
+                </div>
+                <div class="col-span-3">
+                  <span class="text-[9px] font-medium text-amber-700 bg-amber-50 border border-amber-100 px-1.5 py-0.5 rounded">Owner</span>
+                </div>
+                <div class="col-span-2">
+                  <span class="text-[9px] text-slate-500">All (35)</span>
+                </div>
+                <div class="col-span-2 flex items-center gap-1">
+                  <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
+                  <span class="text-[9px] text-emerald-600">Online</span>
+                </div>
+              </div>
+
+              <!-- Anna — Human Therapist -->
+              <div class="grid grid-cols-12 gap-2 px-3 py-2.5 items-center rounded-lg hover:bg-slate-50 transition-colors">
+                <div class="col-span-5 flex items-center gap-2">
+                  <div class="w-7 h-7 rounded-full bg-gradient-to-br from-violet-400 to-purple-300 flex items-center justify-center shrink-0">
+                    <span class="text-[8px] font-bold text-white">AC</span>
+                  </div>
+                  <div>
+                    <p class="text-[10px] font-semibold text-slate-700">Anna Chen</p>
+                    <p class="text-[8px] text-slate-400">therapist</p>
+                  </div>
+                </div>
+                <div class="col-span-3">
+                  <span class="text-[9px] font-medium text-slate-600 bg-slate-50 border border-slate-200 px-1.5 py-0.5 rounded">Member</span>
+                </div>
+                <div class="col-span-2">
+                  <span class="text-[9px] text-slate-500">28</span>
+                </div>
+                <div class="col-span-2 flex items-center gap-1">
+                  <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
+                  <span class="text-[9px] text-emerald-600">Online</span>
+                </div>
+              </div>
+
+              <!-- James — Human Therapist -->
+              <div class="grid grid-cols-12 gap-2 px-3 py-2.5 items-center rounded-lg hover:bg-slate-50 transition-colors">
+                <div class="col-span-5 flex items-center gap-2">
+                  <div class="w-7 h-7 rounded-full bg-gradient-to-br from-sky-400 to-blue-300 flex items-center justify-center shrink-0">
+                    <span class="text-[8px] font-bold text-white">JP</span>
+                  </div>
+                  <div>
+                    <p class="text-[10px] font-semibold text-slate-700">James Park</p>
+                    <p class="text-[8px] text-slate-400">therapist</p>
+                  </div>
+                </div>
+                <div class="col-span-3">
+                  <span class="text-[9px] font-medium text-slate-600 bg-slate-50 border border-slate-200 px-1.5 py-0.5 rounded">Member</span>
+                </div>
+                <div class="col-span-2">
+                  <span class="text-[9px] text-slate-500">28</span>
+                </div>
+                <div class="col-span-2 flex items-center gap-1">
+                  <span class="w-1.5 h-1.5 rounded-full bg-slate-300"></span>
+                  <span class="text-[9px] text-slate-400">Offline</span>
+                </div>
+              </div>
+
+              <!-- Divider with "AI Agents" label -->
+              <div class="flex items-center gap-2 px-3 py-2">
+                <div class="flex-1 border-t border-dashed border-brand-200"></div>
+                <span class="text-[8px] font-semibold text-brand-500 uppercase tracking-wider">AI Agents</span>
+                <div class="flex-1 border-t border-dashed border-brand-200"></div>
+              </div>
+
+              <!-- Atlas — AI Agent -->
+              <div class="grid grid-cols-12 gap-2 px-3 py-2.5 items-center rounded-lg bg-brand-50/30 border border-brand-100/50" data-animate-member>
+                <div class="col-span-5 flex items-center gap-2">
+                  <div class="w-7 h-7 rounded-full bg-gradient-to-br from-brand-500 to-teal-400 flex items-center justify-center shrink-0">
+                    <svg class="w-3.5 h-3.5 text-white" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M12 8V4H8"/><rect x="4" y="8" width="16" height="12" rx="2"/><path d="M2 14h2M20 14h2M15 13v2M9 13v2"/></svg>
+                  </div>
+                  <div>
+                    <p class="text-[10px] font-semibold text-slate-700">Atlas</p>
+                    <p class="text-[8px] text-brand-500">AI agent</p>
+                  </div>
+                </div>
+                <div class="col-span-3">
+                  <span class="text-[9px] font-medium text-brand-700 bg-brand-50 border border-brand-200 px-1.5 py-0.5 rounded">Team Admin</span>
+                </div>
+                <div class="col-span-2">
+                  <span class="text-[9px] text-slate-500">All (35)</span>
+                </div>
+                <div class="col-span-2 flex items-center gap-1">
+                  <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 pulse-dot"></span>
+                  <span class="text-[9px] text-emerald-600">Active</span>
+                </div>
+              </div>
+
+              <!-- Serenity Assistant — AI Agent -->
+              <div class="grid grid-cols-12 gap-2 px-3 py-2.5 items-center rounded-lg bg-brand-50/30 border border-brand-100/50 mt-0.5" data-animate-member>
+                <div class="col-span-5 flex items-center gap-2">
+                  <div class="w-7 h-7 rounded-full bg-gradient-to-br from-emerald-400 to-green-300 flex items-center justify-center shrink-0">
+                    <svg class="w-3.5 h-3.5 text-white" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M7 20h10"/><path d="M10 20c5.5-2.5.8-6.4 3-10"/><path d="M9.5 9.4c1.1.8 1.8 2.2 2.3 3.7-2 .4-3.5.4-4.8-.3-1.2-.6-2.3-1.9-3-4.2 2.8-.5 4.4 0 5.5.8z"/><path d="M14.1 6a7 7 0 0 0-1.1 4c1.9-.1 3.3-.6 4.3-1.4 1-1 1.6-2.3 1.7-4.6-2.7.1-4 1-4.9 2z"/></svg>
+                  </div>
+                  <div>
+                    <p class="text-[10px] font-semibold text-slate-700">Serenity Assistant</p>
+                    <p class="text-[8px] text-brand-500">AI agent</p>
+                  </div>
+                </div>
+                <div class="col-span-3">
+                  <span class="text-[9px] font-medium text-emerald-700 bg-emerald-50 border border-emerald-200 px-1.5 py-0.5 rounded">Support</span>
+                </div>
+                <div class="col-span-2">
+                  <span class="text-[9px] text-slate-500">18</span>
+                </div>
+                <div class="col-span-2 flex items-center gap-1">
+                  <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 pulse-dot"></span>
+                  <span class="text-[9px] text-emerald-600">Active</span>
+                </div>
+              </div>
+
+            </div>
+          </div>
+        </div>
+
+        <!-- Copy -->
+        <div class="order-1 lg:order-2">
+          <div class="flex items-center gap-3 mb-5">
+            <div class="section-num">2</div>
+            <p class="text-sm font-semibold uppercase tracking-widest text-brand-600">Build your team</p>
+          </div>
+          <h3 class="font-display font-extrabold text-2xl sm:text-3xl text-slate-900 mb-4 leading-tight">AI agents sit alongside<br />your real team.</h3>
+          <p class="text-slate-500 leading-relaxed mb-5">
+            Humans and AI share the same team page, same roles, same permission system. Maria manages the spa. Atlas manages the operations. Serenity Assistant talks to customers.
+          </p>
+          <p class="text-slate-500 leading-relaxed">
+            Each agent has a name, a role, and a set of tools it can use — <span class="font-semibold text-slate-700">just like a real employee</span>.
+          </p>
+        </div>
+      </div>
+
+
+      <!-- ─── CONCEPT 3: SELECTIVE ACCESS ─── -->
+      <div id="concept-perms" data-animate class="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-16 items-center mb-28">
+        <!-- Copy -->
+        <div>
+          <div class="flex items-center gap-3 mb-5">
+            <div class="section-num">3</div>
+            <p class="text-sm font-semibold uppercase tracking-widest text-brand-600">Control access</p>
+          </div>
+          <h3 class="font-display font-extrabold text-2xl sm:text-3xl text-slate-900 mb-4 leading-tight">Every tool. Every agent.<br />Fine-grained control.</h3>
+          <p class="text-slate-500 leading-relaxed mb-5">
+            Don't just give an agent "access to Booking." Choose <em>which</em> booking tools it can use — and filter them to specific service categories.
+          </p>
+          <p class="text-slate-500 leading-relaxed">
+            Your customer-facing agent can create bookings for Massage and Facial services, but <span class="font-semibold text-slate-700">never touch availability settings</span>. Your admin agent gets everything.
+          </p>
+        </div>
+
+        <!-- Illustration: Mini permission panel -->
+        <div data-animate data-animate-delay="2" class="flex justify-center lg:justify-end">
+          <div class="product-frame-flat w-full max-w-[440px]">
+            <!-- Agent header -->
+            <div class="px-4 py-3 border-b border-slate-100 flex items-center gap-2.5">
+              <div class="w-7 h-7 rounded-lg bg-emerald-50 flex items-center justify-center shrink-0">
+                <svg class="w-4 h-4 text-emerald-600" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M7 20h10"/><path d="M10 20c5.5-2.5.8-6.4 3-10"/><path d="M9.5 9.4c1.1.8 1.8 2.2 2.3 3.7-2 .4-3.5.4-4.8-.3-1.2-.6-2.3-1.9-3-4.2 2.8-.5 4.4 0 5.5.8z"/><path d="M14.1 6a7 7 0 0 0-1.1 4c1.9-.1 3.3-.6 4.3-1.4 1-1 1.6-2.3 1.7-4.6-2.7.1-4 1-4.9 2z"/></svg>
+              </div>
+              <div>
+                <p class="text-[11px] font-display font-bold text-slate-700">Serenity Assistant</p>
+                <p class="text-[9px] text-slate-400">Tool Permissions &middot; 18 of 35 enabled</p>
+              </div>
+            </div>
+
+            <div class="p-4 space-y-4">
+              <!-- App: Booking -->
+              <div>
+                <div class="flex items-center gap-2 mb-2.5">
+                  <svg class="w-4 h-4 text-brand-600" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+                  <p class="text-[10px] font-display font-bold text-slate-700">Booking</p>
+                  <span class="text-[8px] text-brand-600 bg-brand-50 px-1.5 py-0.5 rounded-full ml-auto border border-brand-100">5 of 6</span>
+                </div>
+                <div class="space-y-1.5 pl-6">
+                  <div class="flex items-center gap-2" data-animate-perm>
+                    <div class="mini-check checked">
+                      <svg class="w-2.5 h-2.5 text-white" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24"><path d="M5 13l4 4L19 7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                    </div>
+                    <span class="text-[10px] text-slate-600">Check Availability</span>
+                  </div>
+                  <div class="flex items-center gap-2" data-animate-perm>
+                    <div class="mini-check checked">
+                      <svg class="w-2.5 h-2.5 text-white" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24"><path d="M5 13l4 4L19 7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                    </div>
+                    <span class="text-[10px] text-slate-600">View Bookings</span>
+                  </div>
+                  <div class="flex items-center gap-2 flex-wrap" data-animate-perm>
+                    <div class="mini-check checked">
+                      <svg class="w-2.5 h-2.5 text-white" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24"><path d="M5 13l4 4L19 7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                    </div>
+                    <span class="text-[10px] text-slate-600">Create Booking</span>
+                    <div class="perm-filter flex items-center gap-1 ml-auto">
+                      <svg class="w-2.5 h-2.5 text-violet-500" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M22 3H2l8 9.46V19l4 2v-8.54L22 3z"/></svg>
+                      <span class="text-[8px] font-semibold text-violet-600 bg-violet-50 border border-violet-100 px-1.5 py-0.5 rounded-full">Massage, Facial</span>
+                    </div>
+                  </div>
+                  <div class="perm-scope-detail ml-5 bg-violet-50/50 rounded-lg p-2.5 border border-violet-100">
+                    <p class="text-[8px] font-semibold text-violet-600 mb-1.5">Service Category filter:</p>
+                    <div class="flex flex-wrap gap-1">
+                      <span class="text-[8px] font-medium text-white bg-violet-500 px-2 py-0.5 rounded-full">Massage</span>
+                      <span class="text-[8px] font-medium text-white bg-violet-500 px-2 py-0.5 rounded-full">Facial</span>
+                      <span class="text-[8px] font-medium text-violet-400 bg-white border border-violet-200 px-2 py-0.5 rounded-full">Body</span>
+                      <span class="text-[8px] font-medium text-violet-400 bg-white border border-violet-200 px-2 py-0.5 rounded-full">Package</span>
+                    </div>
+                  </div>
+                  <div class="flex items-center gap-2" data-animate-perm>
+                    <div class="mini-check checked">
+                      <svg class="w-2.5 h-2.5 text-white" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24"><path d="M5 13l4 4L19 7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                    </div>
+                    <span class="text-[10px] text-slate-600">Reschedule Booking</span>
+                  </div>
+                  <div class="flex items-center gap-2" data-animate-perm>
+                    <div class="mini-check checked">
+                      <svg class="w-2.5 h-2.5 text-white" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24"><path d="M5 13l4 4L19 7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                    </div>
+                    <span class="text-[10px] text-slate-600">Cancel Booking</span>
+                  </div>
+                  <!-- Disabled admin tool -->
+                  <div class="flex items-center gap-2 opacity-40">
+                    <div class="mini-check unchecked"></div>
+                    <span class="text-[10px] text-slate-400 line-through">Update Availability</span>
+                    <span class="text-[8px] text-red-400 bg-red-50 border border-red-100 px-1.5 py-0.5 rounded-full ml-auto">admin only</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- App: CRM (collapsed) -->
+              <div>
+                <div class="flex items-center gap-2">
+                  <svg class="w-4 h-4 text-brand-600" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+                  <p class="text-[10px] font-display font-bold text-slate-700">CRM</p>
+                  <span class="text-[8px] text-brand-600 bg-brand-50 px-1.5 py-0.5 rounded-full ml-auto border border-brand-100">5 of 8</span>
+                  <svg class="w-3 h-3 text-slate-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </div>
+              </div>
+
+              <!-- App: Catalog (collapsed) -->
+              <div>
+                <div class="flex items-center gap-2">
+                  <svg class="w-4 h-4 text-brand-600" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><rect x="8" y="2" width="8" height="4" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="M12 11h4M12 16h4M8 11h.01M8 16h.01"/></svg>
+                  <p class="text-[10px] font-display font-bold text-slate-700">Catalog</p>
+                  <span class="text-[8px] text-slate-400 bg-slate-50 px-1.5 py-0.5 rounded-full ml-auto border border-slate-200">read only</span>
+                  <svg class="w-3 h-3 text-slate-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+
+      <!-- ─── CONCEPT 4: CHANNELS ─── -->
+      <div id="concept-channels" data-animate class="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-16 items-center">
+        <!-- Illustration: Channel routing with multiple agents, shared context -->
+        <div data-animate data-animate-delay="1" class="flex justify-center lg:justify-start order-2 lg:order-1">
+          <div class="product-frame-flat w-full max-w-[460px]">
+            <!-- Header -->
+            <div class="px-4 py-3 border-b border-slate-100 flex items-center justify-between">
+              <div class="flex items-center gap-2">
+                <svg class="w-4 h-4 text-brand-600" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+                <p class="text-[11px] font-display font-bold text-slate-700">Channel Routing</p>
+              </div>
+              <div class="flex items-center gap-1">
+                <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 pulse-dot"></span>
+                <span class="text-[9px] text-emerald-600 font-medium">Live</span>
+              </div>
+            </div>
+
+            <div class="p-4 space-y-3">
+              <!-- Channel assignment rows -->
+              <div class="space-y-2">
+                <!-- WhatsApp -->
+                <div class="flex items-center gap-3 bg-white border border-slate-100 rounded-xl px-3 py-2.5" data-animate-channel>
+                  <div class="w-7 h-7 rounded-lg bg-emerald-50 border border-emerald-200 flex items-center justify-center shrink-0">
+                    <svg class="w-3.5 h-3.5 text-emerald-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+                  </div>
+                  <span class="text-[9px] font-bold text-slate-700 w-[60px] shrink-0">WhatsApp</span>
+                  <div class="flex items-center gap-1 flex-wrap">
+                    <span class="text-[7px] font-semibold text-brand-700 bg-brand-50 border border-brand-100 rounded-full px-2 py-0.5">Booking Agent</span>
+                    <span class="text-[7px] font-semibold text-brand-700 bg-brand-50 border border-brand-100 rounded-full px-2 py-0.5">Support Bot</span>
+                  </div>
+                </div>
+                <!-- WebChat -->
+                <div class="flex items-center gap-3 bg-white border border-slate-100 rounded-xl px-3 py-2.5" data-animate-channel>
+                  <div class="w-7 h-7 rounded-lg bg-blue-50 border border-blue-200 flex items-center justify-center shrink-0">
+                    <svg class="w-3.5 h-3.5 text-blue-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg>
+                  </div>
+                  <span class="text-[9px] font-bold text-slate-700 w-[60px] shrink-0">WebChat</span>
+                  <div class="flex items-center gap-1 flex-wrap">
+                    <span class="text-[7px] font-semibold text-brand-700 bg-brand-50 border border-brand-100 rounded-full px-2 py-0.5">Booking Agent</span>
+                    <span class="text-[7px] font-semibold text-brand-700 bg-brand-50 border border-brand-100 rounded-full px-2 py-0.5">Concierge</span>
+                  </div>
+                </div>
+                <!-- Instagram -->
+                <div class="flex items-center gap-3 bg-white border border-slate-100 rounded-xl px-3 py-2.5" data-animate-channel>
+                  <div class="w-7 h-7 rounded-lg bg-pink-50 border border-pink-200 flex items-center justify-center shrink-0">
+                    <svg class="w-3.5 h-3.5 text-pink-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect width="20" height="20" x="2" y="2" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/></svg>
+                  </div>
+                  <span class="text-[9px] font-bold text-slate-700 w-[60px] shrink-0">Instagram</span>
+                  <div class="flex items-center gap-1 flex-wrap">
+                    <span class="text-[7px] font-semibold text-brand-700 bg-brand-50 border border-brand-100 rounded-full px-2 py-0.5">Concierge</span>
+                  </div>
+                </div>
+                <!-- Voice -->
+                <div class="flex items-center gap-3 bg-white border border-slate-100 rounded-xl px-3 py-2.5" data-animate-channel>
+                  <div class="w-7 h-7 rounded-lg bg-violet-50 border border-violet-200 flex items-center justify-center shrink-0">
+                    <svg class="w-3.5 h-3.5 text-violet-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+                  </div>
+                  <span class="text-[9px] font-bold text-slate-700 w-[60px] shrink-0">Voice</span>
+                  <div class="flex items-center gap-1 flex-wrap">
+                    <span class="text-[7px] font-semibold text-brand-700 bg-brand-50 border border-brand-100 rounded-full px-2 py-0.5">Support Bot</span>
+                    <span class="text-[7px] text-slate-400 ml-0.5">+1 (800) 555‑0142</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Shared Context card -->
+              <div class="bg-gradient-to-r from-brand-50/80 to-teal-50/80 border border-brand-100 rounded-xl p-3">
+                <div class="flex items-start gap-2.5">
+                  <div class="w-7 h-7 rounded-lg bg-brand-500 flex items-center justify-center shrink-0 mt-0.5">
+                    <svg class="w-3.5 h-3.5 text-white" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+                  </div>
+                  <div class="flex-1">
+                    <p class="text-[9px] font-bold text-brand-700 mb-0.5">Shared Customer Context</p>
+                    <p class="text-[8px] text-slate-500 leading-relaxed">All agents share conversation history, preferences &amp; booking data across every channel</p>
+                  </div>
+                </div>
+                <!-- Mini customer context example -->
+                <div class="mt-2.5 bg-white rounded-lg p-2.5 border border-brand-100/50 flex items-center gap-2.5">
+                  <div class="w-6 h-6 rounded-full bg-amber-100 flex items-center justify-center shrink-0">
+                    <span class="text-[7px] font-bold text-amber-700">SM</span>
+                  </div>
+                  <div class="flex-1 min-w-0">
+                    <p class="text-[8px] font-semibold text-slate-700">Sarah M.</p>
+                    <p class="text-[7px] text-slate-400">Booked via WhatsApp &middot; Followed up on WebChat &middot; Same context</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Copy -->
+        <div class="order-1 lg:order-2">
+          <div class="flex items-center gap-3 mb-5">
+            <div class="section-num">4</div>
+            <p class="text-sm font-semibold uppercase tracking-widest text-brand-600">Connect channels</p>
+          </div>
+          <h3 class="font-display font-extrabold text-2xl sm:text-3xl text-slate-900 mb-4 leading-tight">Your agents.<br />Every channel.<br />Shared context.</h3>
+          <p class="text-slate-500 leading-relaxed mb-5">
+            Customers reach you on WhatsApp, your website chat, Instagram DMs, or by phone. Multiple AI agents can handle different channels &mdash; and they all share the same customer context.
+          </p>
+          <p class="text-slate-500 leading-relaxed">
+            <span class="font-semibold text-slate-700">A customer who books on WhatsApp and follows up on WebChat gets a seamless experience</span> &mdash; no matter which agent responds. Shared history, shared knowledge, zero repetition.
+          </p>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+
+  <!-- ===== SEE IT IN ACTION — Interactive Business Showcase ===== -->
+  <section id="features" class="bg-slate-50 py-20 lg:py-28 relative grain">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+
+      <div data-animate class="text-center max-w-2xl mx-auto mb-10">
+        <p class="text-sm font-semibold uppercase tracking-widest text-brand-600 mb-4">See it in action</p>
+        <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-slate-900 leading-tight mb-5">Pick a business. See the platform work.</h2>
+        <p class="text-slate-500 text-lg leading-relaxed">Every business gets a different stack, different agents, different outcomes. Same platform.</p>
+      </div>
+
+      <!-- Business Type Tabs -->
+      <div data-animate class="flex flex-wrap justify-center gap-2 sm:gap-3 mb-10">
+        <button class="biz-tab active" data-biz="hvac">
+          <svg fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>
+          HVAC
+        </button>
+        <button class="biz-tab" data-biz="spa">
+          <svg fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="m12 3-1.912 5.813a2 2 0 0 1-1.275 1.275L3 12l5.813 1.912a2 2 0 0 1 1.275 1.275L12 21l1.912-5.813a2 2 0 0 1 1.275-1.275L21 12l-5.813-1.912a2 2 0 0 1-1.275-1.275L12 3Z"/></svg>
+          Wellness Spa
+        </button>
+        <button class="biz-tab" data-biz="airbnb">
+          <svg fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+          AirBnB
+        </button>
+        <button class="biz-tab" data-biz="realestate">
+          <svg fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><rect x="4" y="2" width="16" height="20" rx="2"/><path d="M9 22v-4h6v4M8 6h.01M16 6h.01M12 6h.01M12 10h.01M8 10h.01M16 10h.01M12 14h.01M8 14h.01M16 14h.01"/></svg>
+          Real Estate
+        </button>
+      </div>
+
+      <!-- ===== HVAC Panel ===== -->
+      <div class="biz-panel active" id="biz-hvac">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+
+          <!-- App Store -->
+          <div class="product-frame-flat">
+            <div class="px-4 py-3 border-b border-slate-100 flex items-center justify-between">
+              <div class="flex items-center gap-2">
+                <svg class="w-4 h-4 text-brand-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+                <p class="text-[11px] font-display font-bold text-slate-700">App Store</p>
+              </div>
+              <span class="text-[9px] text-slate-400 font-medium">Install what you need</span>
+            </div>
+            <div class="p-4">
+              <div class="grid grid-cols-4 gap-3">
+                <!-- Booking - Installed -->
+                <div class="flex flex-col items-center gap-1">
+                  <div class="w-11 h-11 rounded-xl bg-brand-50 border border-brand-100 flex items-center justify-center">
+                    <svg class="w-5 h-5 text-brand-600" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+                  </div>
+                  <span class="text-[8px] font-semibold text-slate-600">Booking</span>
+                  <span class="text-[7px] font-bold text-emerald-600 bg-emerald-50 px-1.5 py-0.5 rounded">Installed</span>
+                </div>
+                <!-- CRM - Installed -->
+                <div class="flex flex-col items-center gap-1">
+                  <div class="w-11 h-11 rounded-xl bg-brand-50 border border-brand-100 flex items-center justify-center">
+                    <svg class="w-5 h-5 text-brand-600" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+                  </div>
+                  <span class="text-[8px] font-semibold text-slate-600">CRM</span>
+                  <span class="text-[7px] font-bold text-emerald-600 bg-emerald-50 px-1.5 py-0.5 rounded">Installed</span>
+                </div>
+                <!-- Catalog - Install -->
+                <div class="flex flex-col items-center gap-1">
+                  <div class="w-11 h-11 rounded-xl bg-slate-50 border border-slate-200 flex items-center justify-center">
+                    <svg class="w-5 h-5 text-slate-400" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><rect x="8" y="2" width="8" height="4" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="M12 11h4M12 16h4M8 11h.01M8 16h.01"/></svg>
+                  </div>
+                  <span class="text-[8px] font-medium text-slate-500">Catalog</span>
+                  <span class="text-[7px] font-bold text-brand-600 bg-brand-50 border border-brand-100 px-1.5 py-0.5 rounded">Install</span>
+                </div>
+                <!-- Payments - Installed -->
+                <div class="flex flex-col items-center gap-1">
+                  <div class="w-11 h-11 rounded-xl bg-brand-50 border border-brand-100 flex items-center justify-center">
+                    <svg class="w-5 h-5 text-brand-600" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></svg>
+                  </div>
+                  <span class="text-[8px] font-semibold text-slate-600">Payments</span>
+                  <span class="text-[7px] font-bold text-emerald-600 bg-emerald-50 px-1.5 py-0.5 rounded">Installed</span>
+                </div>
+                <!-- Reviews - Install -->
+                <div class="flex flex-col items-center gap-1">
+                  <div class="w-11 h-11 rounded-xl bg-slate-50 border border-slate-200 flex items-center justify-center">
+                    <svg class="w-5 h-5 text-slate-400" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                  </div>
+                  <span class="text-[8px] font-medium text-slate-500">Reviews</span>
+                  <span class="text-[7px] font-bold text-brand-600 bg-brand-50 border border-brand-100 px-1.5 py-0.5 rounded">Install</span>
+                </div>
+                <!-- Campaigns - Install -->
+                <div class="flex flex-col items-center gap-1">
+                  <div class="w-11 h-11 rounded-xl bg-slate-50 border border-slate-200 flex items-center justify-center">
+                    <svg class="w-5 h-5 text-slate-400" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path d="m3 11 18-5v12L3 13v-2z"/><path d="M11.6 16.8a3 3 0 1 1-5.8-1.6"/></svg>
+                  </div>
+                  <span class="text-[8px] font-medium text-slate-500">Campaigns</span>
+                  <span class="text-[7px] font-bold text-brand-600 bg-brand-50 border border-brand-100 px-1.5 py-0.5 rounded">Install</span>
+                </div>
+                <!-- Knowledge - Installed -->
+                <div class="flex flex-col items-center gap-1">
+                  <div class="w-11 h-11 rounded-xl bg-brand-50 border border-brand-100 flex items-center justify-center">
+                    <svg class="w-5 h-5 text-brand-600" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+                  </div>
+                  <span class="text-[8px] font-semibold text-slate-600">Knowledge</span>
+                  <span class="text-[7px] font-bold text-emerald-600 bg-emerald-50 px-1.5 py-0.5 rounded">Installed</span>
+                </div>
+                <!-- Voice - Soon -->
+                <div class="flex flex-col items-center gap-1">
+                  <div class="w-11 h-11 rounded-xl bg-slate-50 border border-slate-200 flex items-center justify-center">
+                    <svg class="w-5 h-5 text-slate-400" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.12.8.3 1.6.52 2.37"/></svg>
+                  </div>
+                  <span class="text-[8px] font-medium text-slate-500">Voice</span>
+                  <span class="text-[7px] font-medium text-slate-400 bg-slate-100 px-1.5 py-0.5 rounded">Soon</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Your Team -->
+          <div class="product-frame-flat">
+            <div class="p-4">
+              <p class="biz-card-label">Your Team</p>
+              <div class="space-y-2 mb-3 pb-3 border-b border-slate-100">
+                <p class="text-[8px] font-bold text-brand-500 uppercase tracking-widest">AI Agents</p>
+                <div class="flex items-center gap-2.5">
+                  <div class="w-6 h-6 rounded-full bg-brand-100 flex items-center justify-center shrink-0">
+                    <svg class="w-3 h-3 text-brand-700" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 8V4H8"/><rect x="6" y="8" width="12" height="12" rx="2"/><path d="M2 14h2M20 14h2M15 13v2M9 13v2"/></svg>
+                  </div>
+                  <div class="flex-1">
+                    <p class="text-[10px] font-semibold text-slate-700">Dispatch AI</p>
+                    <p class="text-[8px] text-brand-600">Internal &middot; Routes jobs to techs</p>
+                  </div>
+                  <span class="text-[7px] font-semibold text-emerald-600 bg-emerald-50 px-1.5 py-0.5 rounded-full pulse-dot">Online</span>
+                </div>
+                <div class="flex items-center gap-2.5">
+                  <div class="w-6 h-6 rounded-full bg-brand-100 flex items-center justify-center shrink-0">
+                    <svg class="w-3 h-3 text-brand-700" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 8V4H8"/><rect x="6" y="8" width="12" height="12" rx="2"/><path d="M2 14h2M20 14h2M15 13v2M9 13v2"/></svg>
+                  </div>
+                  <div class="flex-1">
+                    <p class="text-[10px] font-semibold text-slate-700">Service Bot</p>
+                    <p class="text-[8px] text-brand-600">WhatsApp + WebChat</p>
+                  </div>
+                  <span class="text-[7px] font-semibold text-emerald-600 bg-emerald-50 px-1.5 py-0.5 rounded-full pulse-dot">Online</span>
+                </div>
+              </div>
+              <div class="space-y-2">
+                <p class="text-[8px] font-bold text-slate-400 uppercase tracking-widest">Human</p>
+                <div class="flex items-center gap-2.5">
+                  <div class="w-6 h-6 rounded-full bg-slate-200 flex items-center justify-center shrink-0"><span class="text-[7px] font-bold text-slate-500">MT</span></div>
+                  <div>
+                    <p class="text-[10px] font-semibold text-slate-600">Mike Torres</p>
+                    <p class="text-[8px] text-slate-400">Lead Technician</p>
+                  </div>
+                </div>
+                <div class="flex items-center gap-2.5">
+                  <div class="w-6 h-6 rounded-full bg-slate-200 flex items-center justify-center shrink-0"><span class="text-[7px] font-bold text-slate-500">SK</span></div>
+                  <div>
+                    <p class="text-[10px] font-semibold text-slate-600">Sarah Kim</p>
+                    <p class="text-[8px] text-slate-400">Office Manager</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Customer Interaction -->
+          <div class="product-frame-flat">
+            <div class="p-4">
+              <p class="biz-card-label">Customer Interaction</p>
+              <div class="flex items-center gap-1.5 mb-3">
+                <svg class="w-3 h-3 text-emerald-500" fill="currentColor" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/></svg>
+                <span class="text-[8px] font-semibold text-slate-500">WhatsApp &middot; Just now</span>
+              </div>
+              <div class="space-y-2">
+                <div class="flex gap-2">
+                  <div class="w-5 h-5 rounded-full bg-slate-200 flex items-center justify-center shrink-0"><span class="text-[6px] font-bold text-slate-500">JM</span></div>
+                  <div class="bg-slate-100 rounded-lg rounded-tl-none px-3 py-2 max-w-[85%]">
+                    <p class="text-[9px] text-slate-700">My AC isn't cooling. Can someone come out today?</p>
+                  </div>
+                </div>
+                <div class="flex gap-2 justify-end">
+                  <div class="bg-brand-50 rounded-lg rounded-tr-none px-3 py-2 max-w-[85%] border border-brand-100">
+                    <div class="flex items-center gap-1 mb-1">
+                      <div class="w-3 h-3 rounded bg-brand-600 flex items-center justify-center"><span class="text-[5px] font-bold text-white">AI</span></div>
+                      <span class="text-[7px] font-semibold text-brand-700">Service Bot</span>
+                    </div>
+                    <p class="text-[9px] text-slate-700">I have a slot at 3:30 PM with Mike, our lead tech. He specializes in cooling systems. Want me to book it?</p>
+                  </div>
+                </div>
+                <div class="flex gap-2">
+                  <div class="w-5 h-5 rounded-full bg-slate-200 flex items-center justify-center shrink-0"><span class="text-[6px] font-bold text-slate-500">JM</span></div>
+                  <div class="bg-slate-100 rounded-lg rounded-tl-none px-3 py-2 max-w-[85%]">
+                    <p class="text-[9px] text-slate-700">Yes please! What's the call-out fee?</p>
+                  </div>
+                </div>
+                <div class="flex gap-2 justify-end">
+                  <div class="bg-brand-50 rounded-lg rounded-tr-none px-3 py-2 max-w-[85%] border border-brand-100">
+                    <div class="flex items-center gap-1 mb-1">
+                      <div class="w-3 h-3 rounded bg-brand-600 flex items-center justify-center"><span class="text-[5px] font-bold text-white">AI</span></div>
+                      <span class="text-[7px] font-semibold text-brand-700">Service Bot</span>
+                    </div>
+                    <p class="text-[9px] text-slate-700">$89 diagnostic fee, applied toward repairs. Booked! You'll get a confirmation text shortly.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Team View -->
+          <div class="product-frame-flat">
+            <div class="p-4">
+              <p class="biz-card-label">Team View</p>
+              <p class="text-[9px] font-display font-bold text-slate-600 mb-2">Today's Dispatch Board</p>
+              <div class="space-y-1.5">
+                <div class="flex items-center gap-2 bg-emerald-50 rounded-lg px-3 py-2 border border-emerald-100">
+                  <span class="text-[8px] font-semibold text-slate-500 w-10 shrink-0">9:00</span>
+                  <div class="flex-1">
+                    <p class="text-[9px] font-semibold text-slate-700">AC Repair &mdash; Johnson Residence</p>
+                    <p class="text-[7px] text-slate-400">Mike T. &middot; Completed</p>
+                  </div>
+                  <span class="text-[7px] font-semibold text-emerald-600 bg-emerald-100 px-1.5 py-0.5 rounded">Done</span>
+                </div>
+                <div class="flex items-center gap-2 bg-amber-50 rounded-lg px-3 py-2 border border-amber-100">
+                  <span class="text-[8px] font-semibold text-slate-500 w-10 shrink-0">1:00</span>
+                  <div class="flex-1">
+                    <p class="text-[9px] font-semibold text-slate-700">Furnace Inspection &mdash; 42 Oak Dr</p>
+                    <p class="text-[7px] text-slate-400">Mike T. &middot; In progress</p>
+                  </div>
+                  <span class="text-[7px] font-semibold text-amber-600 bg-amber-100 px-1.5 py-0.5 rounded pulse-dot">Active</span>
+                </div>
+                <div class="flex items-center gap-2 bg-brand-50 rounded-lg px-3 py-2 border border-brand-100">
+                  <span class="text-[8px] font-semibold text-slate-500 w-10 shrink-0">3:30</span>
+                  <div class="flex-1">
+                    <p class="text-[9px] font-semibold text-slate-700">AC Not Cooling &mdash; New Customer</p>
+                    <p class="text-[7px] text-slate-400">Mike T. &middot; Auto-scheduled by AI</p>
+                  </div>
+                  <span class="text-[7px] font-semibold text-brand-600 bg-brand-100 px-1.5 py-0.5 rounded">Queued</span>
+                </div>
+              </div>
+              <div class="mt-3 pt-3 border-t border-slate-100 grid grid-cols-3 gap-2 text-center">
+                <div><p class="text-[12px] font-display font-extrabold text-slate-800">3</p><p class="text-[7px] text-slate-400">jobs today</p></div>
+                <div><p class="text-[12px] font-display font-extrabold text-emerald-600">$356</p><p class="text-[7px] text-slate-400">collected</p></div>
+                <div><p class="text-[12px] font-display font-extrabold text-brand-600">1</p><p class="text-[7px] text-slate-400">AI-booked</p></div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- ===== Wellness Spa Panel ===== -->
+      <div class="biz-panel" id="biz-spa">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+
+          <!-- App Store -->
+          <div class="product-frame-flat">
+            <div class="px-4 py-3 border-b border-slate-100 flex items-center justify-between">
+              <div class="flex items-center gap-2">
+                <svg class="w-4 h-4 text-brand-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+                <p class="text-[11px] font-display font-bold text-slate-700">App Store</p>
+              </div>
+              <span class="text-[9px] text-slate-400 font-medium">Install what you need</span>
+            </div>
+            <div class="p-4">
+              <div class="grid grid-cols-4 gap-3">
+                <!-- Booking - Installed -->
+                <div class="flex flex-col items-center gap-1">
+                  <div class="w-11 h-11 rounded-xl bg-brand-50 border border-brand-100 flex items-center justify-center">
+                    <svg class="w-5 h-5 text-brand-600" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+                  </div>
+                  <span class="text-[8px] font-semibold text-slate-600">Booking</span>
+                  <span class="text-[7px] font-bold text-emerald-600 bg-emerald-50 px-1.5 py-0.5 rounded">Installed</span>
+                </div>
+                <!-- CRM - Installed -->
+                <div class="flex flex-col items-center gap-1">
+                  <div class="w-11 h-11 rounded-xl bg-brand-50 border border-brand-100 flex items-center justify-center">
+                    <svg class="w-5 h-5 text-brand-600" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+                  </div>
+                  <span class="text-[8px] font-semibold text-slate-600">CRM</span>
+                  <span class="text-[7px] font-bold text-emerald-600 bg-emerald-50 px-1.5 py-0.5 rounded">Installed</span>
+                </div>
+                <!-- Catalog - Installed -->
+                <div class="flex flex-col items-center gap-1">
+                  <div class="w-11 h-11 rounded-xl bg-brand-50 border border-brand-100 flex items-center justify-center">
+                    <svg class="w-5 h-5 text-brand-600" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><rect x="8" y="2" width="8" height="4" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="M12 11h4M12 16h4M8 11h.01M8 16h.01"/></svg>
+                  </div>
+                  <span class="text-[8px] font-semibold text-slate-600">Catalog</span>
+                  <span class="text-[7px] font-bold text-emerald-600 bg-emerald-50 px-1.5 py-0.5 rounded">Installed</span>
+                </div>
+                <!-- Payments - Installed -->
+                <div class="flex flex-col items-center gap-1">
+                  <div class="w-11 h-11 rounded-xl bg-brand-50 border border-brand-100 flex items-center justify-center">
+                    <svg class="w-5 h-5 text-brand-600" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></svg>
+                  </div>
+                  <span class="text-[8px] font-semibold text-slate-600">Payments</span>
+                  <span class="text-[7px] font-bold text-emerald-600 bg-emerald-50 px-1.5 py-0.5 rounded">Installed</span>
+                </div>
+                <!-- Reviews - Installed -->
+                <div class="flex flex-col items-center gap-1">
+                  <div class="w-11 h-11 rounded-xl bg-brand-50 border border-brand-100 flex items-center justify-center">
+                    <svg class="w-5 h-5 text-brand-600" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                  </div>
+                  <span class="text-[8px] font-semibold text-slate-600">Reviews</span>
+                  <span class="text-[7px] font-bold text-emerald-600 bg-emerald-50 px-1.5 py-0.5 rounded">Installed</span>
+                </div>
+                <!-- Campaigns - Install -->
+                <div class="flex flex-col items-center gap-1">
+                  <div class="w-11 h-11 rounded-xl bg-slate-50 border border-slate-200 flex items-center justify-center">
+                    <svg class="w-5 h-5 text-slate-400" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path d="m3 11 18-5v12L3 13v-2z"/><path d="M11.6 16.8a3 3 0 1 1-5.8-1.6"/></svg>
+                  </div>
+                  <span class="text-[8px] font-medium text-slate-500">Campaigns</span>
+                  <span class="text-[7px] font-bold text-brand-600 bg-brand-50 border border-brand-100 px-1.5 py-0.5 rounded">Install</span>
+                </div>
+                <!-- Knowledge - Install -->
+                <div class="flex flex-col items-center gap-1">
+                  <div class="w-11 h-11 rounded-xl bg-slate-50 border border-slate-200 flex items-center justify-center">
+                    <svg class="w-5 h-5 text-slate-400" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+                  </div>
+                  <span class="text-[8px] font-medium text-slate-500">Knowledge</span>
+                  <span class="text-[7px] font-bold text-brand-600 bg-brand-50 border border-brand-100 px-1.5 py-0.5 rounded">Install</span>
+                </div>
+                <!-- Voice - Soon -->
+                <div class="flex flex-col items-center gap-1">
+                  <div class="w-11 h-11 rounded-xl bg-slate-50 border border-slate-200 flex items-center justify-center">
+                    <svg class="w-5 h-5 text-slate-400" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.12.8.3 1.6.52 2.37"/></svg>
+                  </div>
+                  <span class="text-[8px] font-medium text-slate-500">Voice</span>
+                  <span class="text-[7px] font-medium text-slate-400 bg-slate-100 px-1.5 py-0.5 rounded">Soon</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Your Team -->
+          <div class="product-frame-flat">
+            <div class="p-4">
+              <p class="biz-card-label">Your Team</p>
+              <div class="space-y-2 mb-3 pb-3 border-b border-slate-100">
+                <p class="text-[8px] font-bold text-brand-500 uppercase tracking-widest">AI Agents</p>
+                <div class="flex items-center gap-2.5">
+                  <div class="w-6 h-6 rounded-full bg-brand-100 flex items-center justify-center shrink-0">
+                    <svg class="w-3 h-3 text-brand-700" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 8V4H8"/><rect x="6" y="8" width="12" height="12" rx="2"/><path d="M2 14h2M20 14h2M15 13v2M9 13v2"/></svg>
+                  </div>
+                  <div class="flex-1"><p class="text-[10px] font-semibold text-slate-700">Atlas</p><p class="text-[8px] text-brand-600">Team Admin &middot; Schedules &amp; reports</p></div>
+                  <span class="text-[7px] font-semibold text-emerald-600 bg-emerald-50 px-1.5 py-0.5 rounded-full pulse-dot">Online</span>
+                </div>
+                <div class="flex items-center gap-2.5">
+                  <div class="w-6 h-6 rounded-full bg-brand-100 flex items-center justify-center shrink-0">
+                    <svg class="w-3 h-3 text-brand-700" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 8V4H8"/><rect x="6" y="8" width="12" height="12" rx="2"/><path d="M2 14h2M20 14h2M15 13v2M9 13v2"/></svg>
+                  </div>
+                  <div class="flex-1"><p class="text-[10px] font-semibold text-slate-700">Serenity Assistant</p><p class="text-[8px] text-brand-600">WebChat + WhatsApp</p></div>
+                  <span class="text-[7px] font-semibold text-emerald-600 bg-emerald-50 px-1.5 py-0.5 rounded-full pulse-dot">Online</span>
+                </div>
+              </div>
+              <div class="space-y-2">
+                <p class="text-[8px] font-bold text-slate-400 uppercase tracking-widest">Human</p>
+                <div class="flex items-center gap-2.5">
+                  <div class="w-6 h-6 rounded-full bg-slate-200 flex items-center justify-center shrink-0"><span class="text-[7px] font-bold text-slate-500">MR</span></div>
+                  <div><p class="text-[10px] font-semibold text-slate-600">Maria Reyes</p><p class="text-[8px] text-slate-400">Owner</p></div>
+                </div>
+                <div class="flex items-center gap-2.5">
+                  <div class="w-6 h-6 rounded-full bg-slate-200 flex items-center justify-center shrink-0"><span class="text-[7px] font-bold text-slate-500">AC</span></div>
+                  <div><p class="text-[10px] font-semibold text-slate-600">Anna Chen</p><p class="text-[8px] text-slate-400">Therapist</p></div>
+                </div>
+                <div class="flex items-center gap-2.5">
+                  <div class="w-6 h-6 rounded-full bg-slate-200 flex items-center justify-center shrink-0"><span class="text-[7px] font-bold text-slate-500">JP</span></div>
+                  <div><p class="text-[10px] font-semibold text-slate-600">James Park</p><p class="text-[8px] text-slate-400">Therapist</p></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Customer Interaction -->
+          <div class="product-frame-flat">
+            <div class="p-4">
+              <p class="biz-card-label">Customer Interaction</p>
+              <div class="flex items-center gap-1.5 mb-3">
+                <svg class="w-3 h-3 text-emerald-500" fill="currentColor" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/></svg>
+                <span class="text-[8px] font-semibold text-slate-500">WhatsApp &middot; Just now</span>
+              </div>
+              <div class="space-y-2">
+                <div class="flex gap-2">
+                  <div class="w-5 h-5 rounded-full bg-slate-200 flex items-center justify-center shrink-0"><span class="text-[6px] font-bold text-slate-500">LK</span></div>
+                  <div class="bg-slate-100 rounded-lg rounded-tl-none px-3 py-2 max-w-[85%]">
+                    <p class="text-[9px] text-slate-700">Hi! Do you have any openings for a couples massage this Saturday?</p>
+                  </div>
+                </div>
+                <div class="flex gap-2 justify-end">
+                  <div class="bg-brand-50 rounded-lg rounded-tr-none px-3 py-2 max-w-[85%] border border-brand-100">
+                    <div class="flex items-center gap-1 mb-1">
+                      <div class="w-3 h-3 rounded bg-brand-600 flex items-center justify-center"><span class="text-[5px] font-bold text-white">AI</span></div>
+                      <span class="text-[7px] font-semibold text-brand-700">Serenity Assistant</span>
+                    </div>
+                    <p class="text-[9px] text-slate-700">We have a 2:30 PM slot with Anna and James. 90 minutes, includes aromatherapy. $280 for both. Shall I book it?</p>
+                  </div>
+                </div>
+                <div class="flex gap-2">
+                  <div class="w-5 h-5 rounded-full bg-slate-200 flex items-center justify-center shrink-0"><span class="text-[6px] font-bold text-slate-500">LK</span></div>
+                  <div class="bg-slate-100 rounded-lg rounded-tl-none px-3 py-2 max-w-[85%]">
+                    <p class="text-[9px] text-slate-700">Perfect, book it! Can we pay when we arrive?</p>
+                  </div>
+                </div>
+                <div class="flex gap-2 justify-end">
+                  <div class="bg-brand-50 rounded-lg rounded-tr-none px-3 py-2 max-w-[85%] border border-brand-100">
+                    <div class="flex items-center gap-1 mb-1">
+                      <div class="w-3 h-3 rounded bg-brand-600 flex items-center justify-center"><span class="text-[5px] font-bold text-white">AI</span></div>
+                      <span class="text-[7px] font-semibold text-brand-700">Serenity Assistant</span>
+                    </div>
+                    <p class="text-[9px] text-slate-700">Booked! I just need a $50 deposit to hold the slot. I'll send a secure payment link now.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Team View -->
+          <div class="product-frame-flat">
+            <div class="p-4">
+              <p class="biz-card-label">Team View</p>
+              <p class="text-[9px] font-display font-bold text-slate-600 mb-2">Saturday Schedule</p>
+              <div class="space-y-1.5">
+                <div class="flex items-center gap-2 bg-emerald-50 rounded-lg px-3 py-2 border border-emerald-100">
+                  <span class="text-[8px] font-semibold text-slate-500 w-10 shrink-0">9:00</span>
+                  <div class="flex-1">
+                    <p class="text-[9px] font-semibold text-slate-700">Sarah Johnson &mdash; Deep Tissue 90min</p>
+                    <p class="text-[7px] text-slate-400">Anna C.</p>
+                  </div>
+                  <span class="text-[7px] font-semibold text-emerald-600 bg-emerald-100 px-1.5 py-0.5 rounded">Confirmed</span>
+                </div>
+                <div class="flex items-center gap-2 bg-emerald-50 rounded-lg px-3 py-2 border border-emerald-100">
+                  <span class="text-[8px] font-semibold text-slate-500 w-10 shrink-0">10:30</span>
+                  <div class="flex-1">
+                    <p class="text-[9px] font-semibold text-slate-700">David Kim &mdash; Facial 60min</p>
+                    <p class="text-[7px] text-slate-400">James P.</p>
+                  </div>
+                  <span class="text-[7px] font-semibold text-emerald-600 bg-emerald-100 px-1.5 py-0.5 rounded">Confirmed</span>
+                </div>
+                <div class="flex items-center gap-2 bg-brand-50 rounded-lg px-3 py-2 border border-brand-100">
+                  <span class="text-[8px] font-semibold text-slate-500 w-10 shrink-0">2:30</span>
+                  <div class="flex-1">
+                    <p class="text-[9px] font-semibold text-slate-700">Couples Massage &mdash; New Booking</p>
+                    <p class="text-[7px] text-slate-400">Anna C. + James P. &middot; AI-booked</p>
+                  </div>
+                  <span class="text-[7px] font-semibold text-brand-600 bg-brand-100 px-1.5 py-0.5 rounded">New</span>
+                </div>
+              </div>
+              <div class="mt-3 pt-3 border-t border-slate-100 grid grid-cols-3 gap-2 text-center">
+                <div><p class="text-[12px] font-display font-extrabold text-slate-800">6</p><p class="text-[7px] text-slate-400">bookings</p></div>
+                <div><p class="text-[12px] font-display font-extrabold text-emerald-600">$845</p><p class="text-[7px] text-slate-400">revenue</p></div>
+                <div><p class="text-[12px] font-display font-extrabold text-brand-600">4.9</p><p class="text-[7px] text-slate-400">rating</p></div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- ===== AirBnB Panel ===== -->
+      <div class="biz-panel" id="biz-airbnb">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+
+          <!-- App Store -->
+          <div class="product-frame-flat">
+            <div class="px-4 py-3 border-b border-slate-100 flex items-center justify-between">
+              <div class="flex items-center gap-2">
+                <svg class="w-4 h-4 text-brand-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+                <p class="text-[11px] font-display font-bold text-slate-700">App Store</p>
+              </div>
+              <span class="text-[9px] text-slate-400 font-medium">Install what you need</span>
+            </div>
+            <div class="p-4">
+              <div class="grid grid-cols-4 gap-3">
+                <!-- Booking - Installed -->
+                <div class="flex flex-col items-center gap-1">
+                  <div class="w-11 h-11 rounded-xl bg-brand-50 border border-brand-100 flex items-center justify-center">
+                    <svg class="w-5 h-5 text-brand-600" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+                  </div>
+                  <span class="text-[8px] font-semibold text-slate-600">Booking</span>
+                  <span class="text-[7px] font-bold text-emerald-600 bg-emerald-50 px-1.5 py-0.5 rounded">Installed</span>
+                </div>
+                <!-- CRM - Installed -->
+                <div class="flex flex-col items-center gap-1">
+                  <div class="w-11 h-11 rounded-xl bg-brand-50 border border-brand-100 flex items-center justify-center">
+                    <svg class="w-5 h-5 text-brand-600" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+                  </div>
+                  <span class="text-[8px] font-semibold text-slate-600">CRM</span>
+                  <span class="text-[7px] font-bold text-emerald-600 bg-emerald-50 px-1.5 py-0.5 rounded">Installed</span>
+                </div>
+                <!-- Catalog - Install -->
+                <div class="flex flex-col items-center gap-1">
+                  <div class="w-11 h-11 rounded-xl bg-slate-50 border border-slate-200 flex items-center justify-center">
+                    <svg class="w-5 h-5 text-slate-400" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><rect x="8" y="2" width="8" height="4" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="M12 11h4M12 16h4M8 11h.01M8 16h.01"/></svg>
+                  </div>
+                  <span class="text-[8px] font-medium text-slate-500">Catalog</span>
+                  <span class="text-[7px] font-bold text-brand-600 bg-brand-50 border border-brand-100 px-1.5 py-0.5 rounded">Install</span>
+                </div>
+                <!-- Payments - Installed -->
+                <div class="flex flex-col items-center gap-1">
+                  <div class="w-11 h-11 rounded-xl bg-brand-50 border border-brand-100 flex items-center justify-center">
+                    <svg class="w-5 h-5 text-brand-600" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></svg>
+                  </div>
+                  <span class="text-[8px] font-semibold text-slate-600">Payments</span>
+                  <span class="text-[7px] font-bold text-emerald-600 bg-emerald-50 px-1.5 py-0.5 rounded">Installed</span>
+                </div>
+                <!-- Reviews - Installed -->
+                <div class="flex flex-col items-center gap-1">
+                  <div class="w-11 h-11 rounded-xl bg-brand-50 border border-brand-100 flex items-center justify-center">
+                    <svg class="w-5 h-5 text-brand-600" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                  </div>
+                  <span class="text-[8px] font-semibold text-slate-600">Reviews</span>
+                  <span class="text-[7px] font-bold text-emerald-600 bg-emerald-50 px-1.5 py-0.5 rounded">Installed</span>
+                </div>
+                <!-- Campaigns - Install -->
+                <div class="flex flex-col items-center gap-1">
+                  <div class="w-11 h-11 rounded-xl bg-slate-50 border border-slate-200 flex items-center justify-center">
+                    <svg class="w-5 h-5 text-slate-400" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path d="m3 11 18-5v12L3 13v-2z"/><path d="M11.6 16.8a3 3 0 1 1-5.8-1.6"/></svg>
+                  </div>
+                  <span class="text-[8px] font-medium text-slate-500">Campaigns</span>
+                  <span class="text-[7px] font-bold text-brand-600 bg-brand-50 border border-brand-100 px-1.5 py-0.5 rounded">Install</span>
+                </div>
+                <!-- Knowledge - Installed -->
+                <div class="flex flex-col items-center gap-1">
+                  <div class="w-11 h-11 rounded-xl bg-brand-50 border border-brand-100 flex items-center justify-center">
+                    <svg class="w-5 h-5 text-brand-600" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+                  </div>
+                  <span class="text-[8px] font-semibold text-slate-600">Knowledge</span>
+                  <span class="text-[7px] font-bold text-emerald-600 bg-emerald-50 px-1.5 py-0.5 rounded">Installed</span>
+                </div>
+                <!-- Voice - Soon -->
+                <div class="flex flex-col items-center gap-1">
+                  <div class="w-11 h-11 rounded-xl bg-slate-50 border border-slate-200 flex items-center justify-center">
+                    <svg class="w-5 h-5 text-slate-400" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.12.8.3 1.6.52 2.37"/></svg>
+                  </div>
+                  <span class="text-[8px] font-medium text-slate-500">Voice</span>
+                  <span class="text-[7px] font-medium text-slate-400 bg-slate-100 px-1.5 py-0.5 rounded">Soon</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Your Team -->
+          <div class="product-frame-flat">
+            <div class="p-4">
+              <p class="biz-card-label">Your Team</p>
+              <div class="space-y-2 mb-3 pb-3 border-b border-slate-100">
+                <p class="text-[8px] font-bold text-brand-500 uppercase tracking-widest">AI Agents</p>
+                <div class="flex items-center gap-2.5">
+                  <div class="w-6 h-6 rounded-full bg-brand-100 flex items-center justify-center shrink-0">
+                    <svg class="w-3 h-3 text-brand-700" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 8V4H8"/><rect x="6" y="8" width="12" height="12" rx="2"/><path d="M2 14h2M20 14h2M15 13v2M9 13v2"/></svg>
+                  </div>
+                  <div class="flex-1"><p class="text-[10px] font-semibold text-slate-700">Property AI</p><p class="text-[8px] text-brand-600">Internal &middot; Manages listings</p></div>
+                  <span class="text-[7px] font-semibold text-emerald-600 bg-emerald-50 px-1.5 py-0.5 rounded-full pulse-dot">Online</span>
+                </div>
+                <div class="flex items-center gap-2.5">
+                  <div class="w-6 h-6 rounded-full bg-brand-100 flex items-center justify-center shrink-0">
+                    <svg class="w-3 h-3 text-brand-700" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 8V4H8"/><rect x="6" y="8" width="12" height="12" rx="2"/><path d="M2 14h2M20 14h2M15 13v2M9 13v2"/></svg>
+                  </div>
+                  <div class="flex-1"><p class="text-[10px] font-semibold text-slate-700">Guest Concierge</p><p class="text-[8px] text-brand-600">WhatsApp + WebChat</p></div>
+                  <span class="text-[7px] font-semibold text-emerald-600 bg-emerald-50 px-1.5 py-0.5 rounded-full pulse-dot">Online</span>
+                </div>
+              </div>
+              <div class="space-y-2">
+                <p class="text-[8px] font-bold text-slate-400 uppercase tracking-widest">Human</p>
+                <div class="flex items-center gap-2.5">
+                  <div class="w-6 h-6 rounded-full bg-slate-200 flex items-center justify-center shrink-0"><span class="text-[7px] font-bold text-slate-500">DL</span></div>
+                  <div><p class="text-[10px] font-semibold text-slate-600">David Lee</p><p class="text-[8px] text-slate-400">Owner &middot; 3 properties</p></div>
+                </div>
+                <div class="flex items-center gap-2.5">
+                  <div class="w-6 h-6 rounded-full bg-slate-200 flex items-center justify-center shrink-0"><span class="text-[7px] font-bold text-slate-500">LM</span></div>
+                  <div><p class="text-[10px] font-semibold text-slate-600">Lisa Martinez</p><p class="text-[8px] text-slate-400">Cleaning Coordinator</p></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Customer Interaction -->
+          <div class="product-frame-flat">
+            <div class="p-4">
+              <p class="biz-card-label">Customer Interaction</p>
+              <div class="flex items-center gap-1.5 mb-3">
+                <svg class="w-3 h-3 text-emerald-500" fill="currentColor" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/></svg>
+                <span class="text-[8px] font-semibold text-slate-500">WhatsApp &middot; Just now</span>
+              </div>
+              <div class="space-y-2">
+                <div class="flex gap-2">
+                  <div class="w-5 h-5 rounded-full bg-slate-200 flex items-center justify-center shrink-0"><span class="text-[6px] font-bold text-slate-500">TS</span></div>
+                  <div class="bg-slate-100 rounded-lg rounded-tl-none px-3 py-2 max-w-[85%]">
+                    <p class="text-[9px] text-slate-700">Hey! What's the check-in process? We're arriving around 4 PM.</p>
+                  </div>
+                </div>
+                <div class="flex gap-2 justify-end">
+                  <div class="bg-brand-50 rounded-lg rounded-tr-none px-3 py-2 max-w-[85%] border border-brand-100">
+                    <div class="flex items-center gap-1 mb-1">
+                      <div class="w-3 h-3 rounded bg-brand-600 flex items-center justify-center"><span class="text-[5px] font-bold text-white">AI</span></div>
+                      <span class="text-[7px] font-semibold text-brand-700">Guest Concierge</span>
+                    </div>
+                    <p class="text-[9px] text-slate-700">Welcome! Self check-in via smart lock. I'll send the door code at 3 PM. Parking is in the driveway. WiFi password is on the fridge.</p>
+                  </div>
+                </div>
+                <div class="flex gap-2">
+                  <div class="w-5 h-5 rounded-full bg-slate-200 flex items-center justify-center shrink-0"><span class="text-[6px] font-bold text-slate-500">TS</span></div>
+                  <div class="bg-slate-100 rounded-lg rounded-tl-none px-3 py-2 max-w-[85%]">
+                    <p class="text-[9px] text-slate-700">Great! Any restaurant recommendations nearby?</p>
+                  </div>
+                </div>
+                <div class="flex gap-2 justify-end">
+                  <div class="bg-brand-50 rounded-lg rounded-tr-none px-3 py-2 max-w-[85%] border border-brand-100">
+                    <div class="flex items-center gap-1 mb-1">
+                      <div class="w-3 h-3 rounded bg-brand-600 flex items-center justify-center"><span class="text-[5px] font-bold text-white">AI</span></div>
+                      <span class="text-[7px] font-semibold text-brand-700">Guest Concierge</span>
+                    </div>
+                    <p class="text-[9px] text-slate-700">Absolutely! There's a guide in your Knowledge Base. Top picks: Marco's Italian (5 min walk), Blue Fin Sushi (10 min). Want me to help with reservations?</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Team View -->
+          <div class="product-frame-flat">
+            <div class="p-4">
+              <p class="biz-card-label">Team View</p>
+              <p class="text-[9px] font-display font-bold text-slate-600 mb-2">Property Dashboard</p>
+              <div class="space-y-1.5">
+                <div class="flex items-center gap-2 bg-emerald-50 rounded-lg px-3 py-2 border border-emerald-100">
+                  <div class="flex-1">
+                    <p class="text-[9px] font-semibold text-slate-700">Lakeside Cabin</p>
+                    <p class="text-[7px] text-slate-400">Guest: Tom S. &middot; Mar 10&ndash;14</p>
+                  </div>
+                  <span class="text-[7px] font-semibold text-emerald-600 bg-emerald-100 px-1.5 py-0.5 rounded">Occupied</span>
+                </div>
+                <div class="flex items-center gap-2 bg-amber-50 rounded-lg px-3 py-2 border border-amber-100">
+                  <div class="flex-1">
+                    <p class="text-[9px] font-semibold text-slate-700">Downtown Loft</p>
+                    <p class="text-[7px] text-slate-400">Cleaning scheduled &middot; Lisa M.</p>
+                  </div>
+                  <span class="text-[7px] font-semibold text-amber-600 bg-amber-100 px-1.5 py-0.5 rounded">Turnover</span>
+                </div>
+                <div class="flex items-center gap-2 bg-brand-50 rounded-lg px-3 py-2 border border-brand-100">
+                  <div class="flex-1">
+                    <p class="text-[9px] font-semibold text-slate-700">Beach House</p>
+                    <p class="text-[7px] text-slate-400">Next guest: Mar 12 &middot; AI-confirmed</p>
+                  </div>
+                  <span class="text-[7px] font-semibold text-brand-600 bg-brand-100 px-1.5 py-0.5 rounded">Ready</span>
+                </div>
+              </div>
+              <div class="mt-3 pt-3 border-t border-slate-100 grid grid-cols-3 gap-2 text-center">
+                <div><p class="text-[12px] font-display font-extrabold text-slate-800">3</p><p class="text-[7px] text-slate-400">properties</p></div>
+                <div><p class="text-[12px] font-display font-extrabold text-emerald-600">92%</p><p class="text-[7px] text-slate-400">occupancy</p></div>
+                <div><p class="text-[12px] font-display font-extrabold text-brand-600">$1.2k</p><p class="text-[7px] text-slate-400">this week</p></div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- ===== Real Estate Panel ===== -->
+      <div class="biz-panel" id="biz-realestate">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+
+          <!-- App Store -->
+          <div class="product-frame-flat">
+            <div class="px-4 py-3 border-b border-slate-100 flex items-center justify-between">
+              <div class="flex items-center gap-2">
+                <svg class="w-4 h-4 text-brand-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+                <p class="text-[11px] font-display font-bold text-slate-700">App Store</p>
+              </div>
+              <span class="text-[9px] text-slate-400 font-medium">Install what you need</span>
+            </div>
+            <div class="p-4">
+              <div class="grid grid-cols-4 gap-3">
+                <!-- Booking - Install -->
+                <div class="flex flex-col items-center gap-1">
+                  <div class="w-11 h-11 rounded-xl bg-slate-50 border border-slate-200 flex items-center justify-center">
+                    <svg class="w-5 h-5 text-slate-400" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+                  </div>
+                  <span class="text-[8px] font-medium text-slate-500">Booking</span>
+                  <span class="text-[7px] font-bold text-brand-600 bg-brand-50 border border-brand-100 px-1.5 py-0.5 rounded">Install</span>
+                </div>
+                <!-- CRM - Installed -->
+                <div class="flex flex-col items-center gap-1">
+                  <div class="w-11 h-11 rounded-xl bg-brand-50 border border-brand-100 flex items-center justify-center">
+                    <svg class="w-5 h-5 text-brand-600" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+                  </div>
+                  <span class="text-[8px] font-semibold text-slate-600">CRM</span>
+                  <span class="text-[7px] font-bold text-emerald-600 bg-emerald-50 px-1.5 py-0.5 rounded">Installed</span>
+                </div>
+                <!-- Catalog - Install -->
+                <div class="flex flex-col items-center gap-1">
+                  <div class="w-11 h-11 rounded-xl bg-slate-50 border border-slate-200 flex items-center justify-center">
+                    <svg class="w-5 h-5 text-slate-400" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><rect x="8" y="2" width="8" height="4" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="M12 11h4M12 16h4M8 11h.01M8 16h.01"/></svg>
+                  </div>
+                  <span class="text-[8px] font-medium text-slate-500">Catalog</span>
+                  <span class="text-[7px] font-bold text-brand-600 bg-brand-50 border border-brand-100 px-1.5 py-0.5 rounded">Install</span>
+                </div>
+                <!-- Payments - Installed -->
+                <div class="flex flex-col items-center gap-1">
+                  <div class="w-11 h-11 rounded-xl bg-brand-50 border border-brand-100 flex items-center justify-center">
+                    <svg class="w-5 h-5 text-brand-600" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></svg>
+                  </div>
+                  <span class="text-[8px] font-semibold text-slate-600">Payments</span>
+                  <span class="text-[7px] font-bold text-emerald-600 bg-emerald-50 px-1.5 py-0.5 rounded">Installed</span>
+                </div>
+                <!-- Reviews - Install -->
+                <div class="flex flex-col items-center gap-1">
+                  <div class="w-11 h-11 rounded-xl bg-slate-50 border border-slate-200 flex items-center justify-center">
+                    <svg class="w-5 h-5 text-slate-400" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                  </div>
+                  <span class="text-[8px] font-medium text-slate-500">Reviews</span>
+                  <span class="text-[7px] font-bold text-brand-600 bg-brand-50 border border-brand-100 px-1.5 py-0.5 rounded">Install</span>
+                </div>
+                <!-- Campaigns - Installed -->
+                <div class="flex flex-col items-center gap-1">
+                  <div class="w-11 h-11 rounded-xl bg-brand-50 border border-brand-100 flex items-center justify-center">
+                    <svg class="w-5 h-5 text-brand-600" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path d="m3 11 18-5v12L3 13v-2z"/><path d="M11.6 16.8a3 3 0 1 1-5.8-1.6"/></svg>
+                  </div>
+                  <span class="text-[8px] font-semibold text-slate-600">Campaigns</span>
+                  <span class="text-[7px] font-bold text-emerald-600 bg-emerald-50 px-1.5 py-0.5 rounded">Installed</span>
+                </div>
+                <!-- Knowledge - Installed -->
+                <div class="flex flex-col items-center gap-1">
+                  <div class="w-11 h-11 rounded-xl bg-brand-50 border border-brand-100 flex items-center justify-center">
+                    <svg class="w-5 h-5 text-brand-600" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+                  </div>
+                  <span class="text-[8px] font-semibold text-slate-600">Knowledge</span>
+                  <span class="text-[7px] font-bold text-emerald-600 bg-emerald-50 px-1.5 py-0.5 rounded">Installed</span>
+                </div>
+                <!-- Voice - Soon -->
+                <div class="flex flex-col items-center gap-1">
+                  <div class="w-11 h-11 rounded-xl bg-slate-50 border border-slate-200 flex items-center justify-center">
+                    <svg class="w-5 h-5 text-slate-400" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.12.8.3 1.6.52 2.37"/></svg>
+                  </div>
+                  <span class="text-[8px] font-medium text-slate-500">Voice</span>
+                  <span class="text-[7px] font-medium text-slate-400 bg-slate-100 px-1.5 py-0.5 rounded">Soon</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Your Team -->
+          <div class="product-frame-flat">
+            <div class="p-4">
+              <p class="biz-card-label">Your Team</p>
+              <div class="space-y-2 mb-3 pb-3 border-b border-slate-100">
+                <p class="text-[8px] font-bold text-brand-500 uppercase tracking-widest">AI Agents</p>
+                <div class="flex items-center gap-2.5">
+                  <div class="w-6 h-6 rounded-full bg-brand-100 flex items-center justify-center shrink-0">
+                    <svg class="w-3 h-3 text-brand-700" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 8V4H8"/><rect x="6" y="8" width="12" height="12" rx="2"/><path d="M2 14h2M20 14h2M15 13v2M9 13v2"/></svg>
+                  </div>
+                  <div class="flex-1"><p class="text-[10px] font-semibold text-slate-700">Lead Qualifier</p><p class="text-[8px] text-brand-600">WebChat + WhatsApp</p></div>
+                  <span class="text-[7px] font-semibold text-emerald-600 bg-emerald-50 px-1.5 py-0.5 rounded-full pulse-dot">Online</span>
+                </div>
+                <div class="flex items-center gap-2.5">
+                  <div class="w-6 h-6 rounded-full bg-brand-100 flex items-center justify-center shrink-0">
+                    <svg class="w-3 h-3 text-brand-700" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 8V4H8"/><rect x="6" y="8" width="12" height="12" rx="2"/><path d="M2 14h2M20 14h2M15 13v2M9 13v2"/></svg>
+                  </div>
+                  <div class="flex-1"><p class="text-[10px] font-semibold text-slate-700">Deal Tracker</p><p class="text-[8px] text-brand-600">Internal &middot; Pipeline updates</p></div>
+                  <span class="text-[7px] font-semibold text-emerald-600 bg-emerald-50 px-1.5 py-0.5 rounded-full pulse-dot">Online</span>
+                </div>
+              </div>
+              <div class="space-y-2">
+                <p class="text-[8px] font-bold text-slate-400 uppercase tracking-widest">Human</p>
+                <div class="flex items-center gap-2.5">
+                  <div class="w-6 h-6 rounded-full bg-slate-200 flex items-center justify-center shrink-0"><span class="text-[7px] font-bold text-slate-500">RW</span></div>
+                  <div><p class="text-[10px] font-semibold text-slate-600">Rachel Wong</p><p class="text-[8px] text-slate-400">Broker</p></div>
+                </div>
+                <div class="flex items-center gap-2.5">
+                  <div class="w-6 h-6 rounded-full bg-slate-200 flex items-center justify-center shrink-0"><span class="text-[7px] font-bold text-slate-500">TB</span></div>
+                  <div><p class="text-[10px] font-semibold text-slate-600">Tom Barrett</p><p class="text-[8px] text-slate-400">Agent</p></div>
+                </div>
+                <div class="flex items-center gap-2.5">
+                  <div class="w-6 h-6 rounded-full bg-slate-200 flex items-center justify-center shrink-0"><span class="text-[7px] font-bold text-slate-500">PS</span></div>
+                  <div><p class="text-[10px] font-semibold text-slate-600">Priya Shah</p><p class="text-[8px] text-slate-400">Agent</p></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Customer Interaction -->
+          <div class="product-frame-flat">
+            <div class="p-4">
+              <p class="biz-card-label">Customer Interaction</p>
+              <div class="flex items-center gap-1.5 mb-3">
+                <svg class="w-3 h-3 text-brand-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+                <span class="text-[8px] font-semibold text-slate-500">WebChat &middot; Just now</span>
+              </div>
+              <div class="space-y-2">
+                <div class="flex gap-2">
+                  <div class="w-5 h-5 rounded-full bg-slate-200 flex items-center justify-center shrink-0"><span class="text-[6px] font-bold text-slate-500">NK</span></div>
+                  <div class="bg-slate-100 rounded-lg rounded-tl-none px-3 py-2 max-w-[85%]">
+                    <p class="text-[9px] text-slate-700">Looking for a 3-bedroom house in Westside, budget around $650k. Schools nearby would be great.</p>
+                  </div>
+                </div>
+                <div class="flex gap-2 justify-end">
+                  <div class="bg-brand-50 rounded-lg rounded-tr-none px-3 py-2 max-w-[85%] border border-brand-100">
+                    <div class="flex items-center gap-1 mb-1">
+                      <div class="w-3 h-3 rounded bg-brand-600 flex items-center justify-center"><span class="text-[5px] font-bold text-white">AI</span></div>
+                      <span class="text-[7px] font-semibold text-brand-700">Lead Qualifier</span>
+                    </div>
+                    <p class="text-[9px] text-slate-700">I found 4 listings matching your criteria. Two are in the Lincoln School district (rated 9/10). Want me to schedule viewings with Priya this weekend?</p>
+                  </div>
+                </div>
+                <div class="flex gap-2">
+                  <div class="w-5 h-5 rounded-full bg-slate-200 flex items-center justify-center shrink-0"><span class="text-[6px] font-bold text-slate-500">NK</span></div>
+                  <div class="bg-slate-100 rounded-lg rounded-tl-none px-3 py-2 max-w-[85%]">
+                    <p class="text-[9px] text-slate-700">Saturday morning works. Can I see all 4?</p>
+                  </div>
+                </div>
+                <div class="flex gap-2 justify-end">
+                  <div class="bg-brand-50 rounded-lg rounded-tr-none px-3 py-2 max-w-[85%] border border-brand-100">
+                    <div class="flex items-center gap-1 mb-1">
+                      <div class="w-3 h-3 rounded bg-brand-600 flex items-center justify-center"><span class="text-[5px] font-bold text-white">AI</span></div>
+                      <span class="text-[7px] font-semibold text-brand-700">Lead Qualifier</span>
+                    </div>
+                    <p class="text-[9px] text-slate-700">Done! Priya will meet you at 10 AM. I'll send the tour route and listing details to your email. Pre-qualified?</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Team View -->
+          <div class="product-frame-flat">
+            <div class="p-4">
+              <p class="biz-card-label">Team View</p>
+              <p class="text-[9px] font-display font-bold text-slate-600 mb-2">Deal Pipeline</p>
+              <div class="space-y-1.5">
+                <div class="flex items-center gap-2 bg-emerald-50 rounded-lg px-3 py-2 border border-emerald-100">
+                  <div class="flex-1">
+                    <p class="text-[9px] font-semibold text-slate-700">42 Maple Ave &mdash; $580k</p>
+                    <p class="text-[7px] text-slate-400">Tom B. &middot; Offer accepted</p>
+                  </div>
+                  <span class="text-[7px] font-semibold text-emerald-600 bg-emerald-100 px-1.5 py-0.5 rounded">Closing</span>
+                </div>
+                <div class="flex items-center gap-2 bg-amber-50 rounded-lg px-3 py-2 border border-amber-100">
+                  <div class="flex-1">
+                    <p class="text-[9px] font-semibold text-slate-700">18 Park Blvd &mdash; $720k</p>
+                    <p class="text-[7px] text-slate-400">Priya S. &middot; Counter-offer</p>
+                  </div>
+                  <span class="text-[7px] font-semibold text-amber-600 bg-amber-100 px-1.5 py-0.5 rounded">Negotiating</span>
+                </div>
+                <div class="flex items-center gap-2 bg-brand-50 rounded-lg px-3 py-2 border border-brand-100">
+                  <div class="flex-1">
+                    <p class="text-[9px] font-semibold text-slate-700">New Lead &mdash; 3BR Westside</p>
+                    <p class="text-[7px] text-slate-400">Priya S. &middot; AI-qualified, viewing Sat</p>
+                  </div>
+                  <span class="text-[7px] font-semibold text-brand-600 bg-brand-100 px-1.5 py-0.5 rounded">New</span>
+                </div>
+              </div>
+              <div class="mt-3 pt-3 border-t border-slate-100 grid grid-cols-3 gap-2 text-center">
+                <div><p class="text-[12px] font-display font-extrabold text-slate-800">8</p><p class="text-[7px] text-slate-400">active leads</p></div>
+                <div><p class="text-[12px] font-display font-extrabold text-emerald-600">2</p><p class="text-[7px] text-slate-400">closing</p></div>
+                <div><p class="text-[12px] font-display font-extrabold text-brand-600">$1.3M</p><p class="text-[7px] text-slate-400">pipeline</p></div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+
+  <!-- ===== FINAL CTA ===== -->
+  <section class="bg-gradient-to-br from-slate-900 to-slate-800 py-20 lg:py-28 relative overflow-hidden">
+    <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[400px] bg-brand-600/10 rounded-full blur-3xl"></div>
+
+    <div class="max-w-2xl mx-auto px-4 sm:px-6 lg:px-8 text-center relative z-10">
+      <div data-animate>
+        <h2 class="font-display font-extrabold text-3xl lg:text-4xl text-white mb-5 leading-tight">
+          Build the exact platform your business needs.
+        </h2>
+        <p class="text-slate-400 text-lg mb-8 leading-relaxed">
+          Pick your apps. Deploy your AI team. Watch it work.
+        </p>
+        <form class="flex flex-col sm:flex-row max-w-md mx-auto gap-3 sm:gap-0 waitlist-form">
+          <input
+            type="email"
+            placeholder="you@business.com"
+            class="waitlist-email flex-1 min-w-0 text-sm px-5 py-3 rounded-full sm:rounded-l-full sm:rounded-r-none border border-slate-600 bg-slate-800 text-white placeholder:text-slate-500 focus:outline-none focus:ring-2 focus:ring-brand-500/40 focus:border-brand-500 transition"
+            required
+          />
+          <button
+            type="submit"
+            class="waitlist-btn bg-brand-600 hover:bg-brand-500 active:scale-[0.98] text-white text-sm font-semibold px-6 py-3 rounded-full sm:rounded-r-full sm:rounded-l-none whitespace-nowrap transition-all"
+          >
+            Get Early Access
+          </button>
+        </form>
+        <p class="text-xs text-slate-500 mt-4">Launching April 2026 &middot; Free during early access. No credit card required.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="bg-slate-900 border-t border-slate-800 py-8">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col md:flex-row items-center justify-between gap-4">
+        <a href="#" class="font-display font-bold text-white text-lg tracking-tight flex items-center gap-2">
+          <svg width="20" height="20" viewBox="0 0 11 11" fill="none"><circle cx="5.5" cy="0.8" r="1.5" fill="#0891B2" opacity="0.5"/><circle cx="10.2" cy="5.5" r="1.5" fill="#14b8a6" opacity="0.7"/><circle cx="5.5" cy="10.2" r="1.5" fill="#0891B2" opacity="0.5"/><circle cx="0.8" cy="5.5" r="1.5" fill="#0891B2"/><line x1="2" y1="4.2" x2="4.2" y2="2" stroke="#0891B2" stroke-width="0.8" opacity="0.3"/><line x1="6.8" y1="2" x2="9" y2="4.2" stroke="#14b8a6" stroke-width="0.8" opacity="0.3"/><line x1="9" y1="6.8" x2="6.8" y2="9" stroke="#0891B2" stroke-width="0.8" opacity="0.3"/><line x1="4.2" y1="9" x2="2" y2="6.8" stroke="#0891B2" stroke-width="0.8" opacity="0.3"/></svg>autonia.ai
+        </a>
+        <p class="text-slate-500 text-sm text-center md:text-right">
+          &copy; 2026 Autonia &middot; <a href="#" class="hover:text-slate-300 transition-colors">Twitter</a> &middot; <a href="#" class="hover:text-slate-300 transition-colors">Privacy</a>
+        </p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ===== INTERSECTION OBSERVER ===== -->
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('in');
+              observer.unobserve(entry.target);
+            }
+          });
+        },
+        { threshold: 0.1, rootMargin: '0px 0px -40px 0px' }
+      );
+      document.querySelectorAll('[data-animate]').forEach((el) => observer.observe(el));
+
+      // Business showcase tab switching
+      document.querySelectorAll('.biz-tab').forEach((tab) => {
+        tab.addEventListener('click', () => {
+          document.querySelectorAll('.biz-tab').forEach((t) => t.classList.remove('active'));
+          document.querySelectorAll('.biz-panel').forEach((p) => p.classList.remove('active'));
+          tab.classList.add('active');
+          const panel = document.getElementById('biz-' + tab.dataset.biz);
+          if (panel) panel.classList.add('active');
+        });
+      });
+
+      // ─── CONCEPT MICRO-ANIMATIONS ───
+      const played = new Set();
+      const checkSvg = '<svg class="w-2.5 h-2.5 text-white" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24"><path d="M5 13l4 4L19 7" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+
+      // === CONCEPT 1: App Store — start uninstalled, animate to installed ===
+      const installCards = document.querySelectorAll('[data-animate-install]');
+      installCards.forEach(card => {
+        const box = card.querySelector('.app-icon-box');
+        const svg = box.querySelector('svg');
+        const name = card.querySelector('.app-name');
+        const badge = card.querySelector('.app-badge');
+        // Save final state
+        card._finalBoxClasses = box.className;
+        card._finalSvgClasses = svg.className.baseVal;
+        card._finalNameClasses = name.className;
+        // Set to uninstalled state
+        box.className = 'app-icon-box w-14 h-14 rounded-2xl bg-slate-50 border border-slate-200 flex items-center justify-center';
+        box.style.transition = 'all 0.4s cubic-bezier(0.16, 1, 0.3, 1)';
+        svg.setAttribute('class', 'w-7 h-7 text-slate-400');
+        svg.style.transition = 'color 0.4s';
+        name.className = 'app-name text-[9px] font-medium text-slate-500';
+        badge.className = 'app-badge text-[7px] font-bold text-brand-600 bg-brand-50 border border-brand-100 px-2 py-0.5 rounded';
+        badge.textContent = 'Install';
+      });
+
+      function installApp(card) {
+        const box = card.querySelector('.app-icon-box');
+        const svg = box.querySelector('svg');
+        const name = card.querySelector('.app-name');
+        const badge = card.querySelector('.app-badge');
+        // Phase 1: Installing
+        badge.className = 'app-badge install-btn installing text-[7px] font-bold px-2 py-0.5 rounded';
+        badge.innerHTML = '<span class="install-spinner"></span>';
+        // Phase 2: Installed
+        setTimeout(() => {
+          box.className = card._finalBoxClasses;
+          svg.setAttribute('class', card._finalSvgClasses);
+          name.className = card._finalNameClasses;
+          badge.className = 'app-badge text-[7px] font-bold text-emerald-600 bg-emerald-50 px-1.5 py-0.5 rounded';
+          badge.textContent = 'Installed';
+          card.classList.add('just-installed');
+        }, 700);
+      }
+
+      const conceptApps = document.getElementById('concept-apps');
+      if (conceptApps) {
+        const obs = new IntersectionObserver((entries) => {
+          entries.forEach(e => {
+            if (e.isIntersecting && !played.has('apps')) {
+              played.add('apps');
+              installCards.forEach((card, i) => {
+                setTimeout(() => installApp(card), 1200 + i * 500);
+              });
+              obs.unobserve(conceptApps);
+            }
+          });
+        }, { threshold: 0.2 });
+        obs.observe(conceptApps);
+      }
+
+      // === CONCEPT 2: Team — AI agents slide in ===
+      const memberRows = document.querySelectorAll('[data-animate-member]');
+      memberRows.forEach(row => {
+        row.style.opacity = '0';
+        row.style.transform = 'translateY(12px)';
+        row.style.transition = 'all 0.5s cubic-bezier(0.16, 1, 0.3, 1)';
+      });
+
+      const conceptTeam = document.getElementById('concept-team');
+      if (conceptTeam) {
+        const obs = new IntersectionObserver((entries) => {
+          entries.forEach(e => {
+            if (e.isIntersecting && !played.has('team')) {
+              played.add('team');
+              memberRows.forEach((row, i) => {
+                setTimeout(() => {
+                  row.style.opacity = '1';
+                  row.style.transform = 'translateY(0)';
+                }, 1400 + i * 400);
+              });
+              obs.unobserve(conceptTeam);
+            }
+          });
+        }, { threshold: 0.2 });
+        obs.observe(conceptTeam);
+      }
+
+      // === CONCEPT 3: Permissions — checkboxes check one by one ===
+      const permRows = document.querySelectorAll('[data-animate-perm]');
+      const scopeDetail = document.querySelector('.perm-scope-detail');
+      const permFilter = document.querySelector('.perm-filter');
+      permRows.forEach(row => {
+        const check = row.querySelector('.mini-check');
+        if (check) {
+          check.classList.remove('checked');
+          check.classList.add('unchecked');
+          check.innerHTML = '';
+          check.style.transition = 'background 0.3s';
+        }
+      });
+      if (scopeDetail) { scopeDetail.style.opacity = '0'; scopeDetail.style.maxHeight = '0'; scopeDetail.style.overflow = 'hidden'; scopeDetail.style.transition = 'all 0.5s cubic-bezier(0.16, 1, 0.3, 1)'; scopeDetail.style.marginTop = '0'; scopeDetail.style.padding = '0 10px'; }
+      if (permFilter) { permFilter.style.opacity = '0'; permFilter.style.transition = 'opacity 0.4s'; }
+
+      const conceptPerms = document.getElementById('concept-perms');
+      if (conceptPerms) {
+        const obs = new IntersectionObserver((entries) => {
+          entries.forEach(e => {
+            if (e.isIntersecting && !played.has('perms')) {
+              played.add('perms');
+              permRows.forEach((row, i) => {
+                setTimeout(() => {
+                  const check = row.querySelector('.mini-check');
+                  if (check) {
+                    check.classList.remove('unchecked');
+                    check.classList.add('checked');
+                    check.innerHTML = checkSvg;
+                    check.style.animation = 'check-scale 0.35s cubic-bezier(0.16, 1, 0.3, 1)';
+                  }
+                  // Show filter after Create Booking (3rd item)
+                  if (i === 2 && permFilter) {
+                    setTimeout(() => { permFilter.style.opacity = '1'; }, 200);
+                    if (scopeDetail) {
+                      setTimeout(() => { scopeDetail.style.opacity = '1'; scopeDetail.style.maxHeight = '80px'; scopeDetail.style.padding = '10px'; scopeDetail.style.marginTop = '0'; }, 400);
+                    }
+                  }
+                }, 1200 + i * 350);
+              });
+              obs.unobserve(conceptPerms);
+            }
+          });
+        }, { threshold: 0.2 });
+        obs.observe(conceptPerms);
+      }
+
+      // === CONCEPT 4: Channels — rows appear one by one ===
+      const channelRows = document.querySelectorAll('[data-animate-channel]');
+      channelRows.forEach(row => {
+        row.style.opacity = '0';
+        row.style.transform = 'translateX(-12px)';
+        row.style.transition = 'all 0.45s cubic-bezier(0.16, 1, 0.3, 1)';
+      });
+
+      const conceptChannels = document.getElementById('concept-channels');
+      if (conceptChannels) {
+        const obs = new IntersectionObserver((entries) => {
+          entries.forEach(e => {
+            if (e.isIntersecting && !played.has('channels')) {
+              played.add('channels');
+              channelRows.forEach((row, i) => {
+                setTimeout(() => {
+                  row.style.opacity = '1';
+                  row.style.transform = 'translateX(0)';
+                }, 1200 + i * 350);
+              });
+              obs.unobserve(conceptChannels);
+            }
+          });
+        }, { threshold: 0.2 });
+        obs.observe(conceptChannels);
+      }
+    });
+
+    // ─── WAITLIST FORM SUBMISSION ───
+    document.querySelectorAll('.waitlist-form').forEach(form => {
+      form.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const input = form.querySelector('.waitlist-email');
+        const btn = form.querySelector('.waitlist-btn');
+        const email = input.value.trim();
+        if (!email) return;
+
+        const origText = btn.textContent;
+        btn.textContent = 'Submitting…';
+        btn.disabled = true;
+        btn.style.opacity = '0.7';
+
+        try {
+          const res = await fetch('/api/waitlist', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ email })
+          });
+
+          if (res.ok) {
+            btn.textContent = 'You\'re in! ✓';
+            btn.style.background = '#059669';
+            btn.style.opacity = '1';
+            input.value = '';
+            input.disabled = true;
+            setTimeout(() => {
+              btn.textContent = origText;
+              btn.disabled = false;
+              btn.style.background = '';
+              input.disabled = false;
+            }, 4000);
+          } else {
+            throw new Error('Request failed');
+          }
+        } catch (err) {
+          btn.textContent = 'Try again';
+          btn.style.background = '#dc2626';
+          btn.style.opacity = '1';
+          btn.disabled = false;
+          setTimeout(() => {
+            btn.textContent = origText;
+            btn.style.background = '';
+          }, 2500);
+        }
+      });
+    });
+  </script>
+
+</body>
+</html>
